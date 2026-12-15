@@ -1,0 +1,537 @@
+---
+import Base from '../layouts/Base.astro';
+
+const hasPortrait = true;
+const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const check = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+const scan = [
+  { t: '00:01', k: 'Certificat HTTPS', v: "valide jusqu'en juin 2027", s: 'ok', l: 'OK' },
+  { t: '00:02', k: 'SPF', v: 'expéditeurs autorisés déclarés', s: 'ok', l: 'OK' },
+  { t: '00:03', k: 'DKIM', v: 'e-mails signés', s: 'ok', l: 'OK' },
+  { t: '00:04', k: 'DMARC', v: 'politique « none » : usurpation possible', s: 'bad', l: 'À corriger' },
+  { t: '00:06', k: 'WordPress', v: 'version à jour', s: 'ok', l: 'OK' },
+  { t: '00:07', k: 'Extensions', v: '2 versions obsolètes', s: 'warn', l: 'À mettre à jour' },
+  { t: '00:08', k: 'Dossier /uploads', v: 'liste des fichiers visible publiquement', s: 'bad', l: 'À corriger' },
+];
+---
+<Base
+  title="Xavier Roussel · Sécurité numérique et IA pour les associations"
+  description="Je sécurise le site web et les e-mails des associations et fondations, et je les aide à utiliser l'IA de façon utile et sûre. Premier échange gratuit."
+>
+  <!-- Hero -->
+  <section class="hero pad" aria-labelledby="hero-title">
+    <h1 id="hero-title">Un numérique <span class="hl">sûr</span> et <span class="hl hl--2">utile</span><br class="br" /> pour votre association.</h1>
+    <p class="hero__sub">Je sécurise votre site et vos e-mails, puis j'aide votre équipe à gagner du temps avec l'IA. Simplement, sans jargon, avec quelqu'un qui reste responsable du résultat.</p>
+    <div class="hero__actions">
+      <a class="btn" href="#contact">Prendre un premier rendez-vous <Fragment set:html={arrow} /></a>
+      <a class="btn btn--ghost" href="#demarche">Voir la démarche</a>
+    </div>
+  </section>
+
+  <div class="stage band" aria-labelledby="demo-title">
+    <div class="panel scan demo" data-demo>
+      <div class="win">
+        <span class="win__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span id="demo-title" class="mono win__title">diagnostic · votre-association.org</span>
+        <span class="badge badge--idle win__tag">Informations publiques uniquement</span>
+      </div>
+      <ol class="scan__rows">
+        {scan.map((r, i) => (
+          <li class={`scan__row anim d${i + 1}`}>
+            <span class="mono scan__t num">{r.t}</span>
+            <span class="scan__k">{r.k}</span>
+            <span class="scan__v">{r.v}</span>
+            <span class="swap">
+              <span class={`badge badge--idle pend d${i + 1}`}><span class="spin" aria-hidden="true"></span>Analyse</span>
+              <span class={`badge badge--${r.s} res d${i + 1}`}>{r.s === 'ok' && <Fragment set:html={check} />}{r.s !== 'ok' && <span class="dot" />}{r.l}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+      <div class="scan__foot">
+        <div class="bar" aria-hidden="true"><span class="bar__fill"></span></div>
+        <p class="scan__done anim d9"><strong>Rapport prêt.</strong> 3 priorités, expliquées simplement.</p>
+        <p class="mono scan__note">Exemple de diagnostic, données fictives</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="finding band pad">
+    <p><span class="num">44</span> associations sur <span class="num">52</span> que j'ai analysées pourraient être usurpées par e&#8209;mail.</p>
+    <p class="mono">Domaines d'associations et de fondations · décembre 2026 · données anonymisées</p>
+  </div>
+
+  <!-- Sécurité -->
+  <section id="securite" class="sec band" aria-labelledby="sec-title">
+    <header class="sec__head pad">
+      <h2 id="sec-title">Sécurité</h2>
+      <p class="lead"><strong>Des outils qui tiennent.</strong> Vos e-mails arrivent, personne n'écrit en votre nom, votre site est à jour, et vous savez qui a les clés.</p>
+    </header>
+    <div class="cells">
+      <article class="cell">
+        <p class="lead"><strong>E-mails.</strong> Réglages SPF, DKIM et DMARC : vos messages arrivent, et les faux sont rejetés.</p>
+        <div class="panel mini demo" data-demo>
+          <ul class="mail">
+            <li class="mail__row">
+              <div><p class="mail__from mono">presidence@votre-asso.org</p><p class="mail__subj">Convocation à l'assemblée générale</p></div>
+              <div class="mail__auth"><span class="badge badge--ok anim d1">SPF</span><span class="badge badge--ok anim d2">DKIM</span><span class="badge badge--ok anim d3">DMARC</span></div>
+              <span class="badge badge--ok anim d4 mail__res"><Fragment set:html={check} />Délivré</span>
+            </li>
+            <li class="mail__row">
+              <div><p class="mail__from mono">presidence@votre-asso.org</p><p class="mail__subj">Virement urgent à effectuer aujourd'hui</p></div>
+              <div class="mail__auth"><span class="badge badge--bad anim d5">DMARC</span></div>
+              <span class="badge badge--bad anim d6 mail__res"><span class="dot"></span>Rejeté : usurpation</span>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="cell">
+        <p class="lead"><strong>Comptes et accès.</strong> Double authentification pour toute l'équipe, et départ propre des bénévoles.</p>
+        <div class="panel mini demo" data-demo>
+          <ul class="team">
+            <li><span class="av" aria-hidden="true">C</span><span>Claire<em>Présidente</em></span><span class="tg anim-tg d1" aria-label="Double authentification activée"><i></i></span></li>
+            <li><span class="av" aria-hidden="true">K</span><span>Karim<em>Trésorier</em></span><span class="tg anim-tg d2" aria-label="Double authentification activée"><i></i></span></li>
+            <li><span class="av" aria-hidden="true">J</span><span>Julie<em>Communication</em></span><span class="tg anim-tg d3" aria-label="Double authentification activée"><i></i></span></li>
+            <li class="team__gone"><span class="av" aria-hidden="true">B</span><span><s>Ancien bénévole</s><em>Parti en 2024</em></span><span class="badge badge--idle anim d5">Accès retiré</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="cell">
+        <p class="lead"><strong>Site web.</strong> Mises à jour, certificat, sauvegardes, fichiers exposés par erreur. Avec votre agence si vous en avez une.</p>
+        <div class="panel mini demo" data-demo>
+          <ul class="log mono">
+            <li class="anim d1"><span class="num">02:00</span>Sauvegarde quotidienne<b class="ok">ok</b></li>
+            <li class="anim d2"><span class="num">02:04</span>WordPress mis à jour<b class="ok">ok</b></li>
+            <li class="anim d3"><span class="num">02:05</span>2 extensions mises à jour<b class="ok">ok</b></li>
+            <li class="anim d4"><span class="num">02:06</span>Listing /uploads désactivé<b class="ok">ok</b></li>
+          </ul>
+          <div class="uptime" aria-label="Site disponible les 30 derniers jours">
+            {Array.from({ length: 30 }, (_, i) => <i class={`u${i % 10}`}></i>)}
+          </div>
+        </div>
+      </article>
+
+      <article class="cell">
+        <p class="lead"><strong>Données.</strong> Où sont les données de vos adhérents et donateurs, qui y accède, et ce que le RGPD vous demande vraiment.</p>
+        <div class="panel mini demo" data-demo>
+          <table class="reg">
+            <thead><tr><th>Données</th><th>Où</th><th>Accès</th></tr></thead>
+            <tbody>
+              <tr class="anim d1"><td>Adhérents</td><td>Google Drive</td><td><span class="badge badge--ok">3 personnes</span></td></tr>
+              <tr class="anim d2"><td>Donateurs</td><td>HelloAsso</td><td><span class="badge badge--ok">2 personnes</span></td></tr>
+              <tr class="anim d3"><td>Bénévoles</td><td>Tableur partagé</td><td><span class="badge badge--warn">À revoir</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- IA -->
+  <section id="ia" class="sec band" aria-labelledby="ia-title">
+    <header class="sec__head pad">
+      <h2 id="ia-title">Intelligence artificielle</h2>
+      <p class="lead"><strong>Des heures rendues à l'équipe.</strong> À condition de savoir où l'IA aide vraiment, et quelles données ne jamais lui confier.</p>
+    </header>
+    <div class="cells">
+      <article class="cell">
+        <p class="lead"><strong>Rédiger plus vite.</strong> Comptes rendus, lettres d'information, dossiers de subvention : des premiers jets en quelques minutes, que vous relisez.</p>
+        <div class="panel mini demo" data-demo>
+          <div class="doc">
+            <p class="doc__subj">Compte rendu · Assemblée générale du 12 décembre</p>
+            <p class="type d1">Quorum atteint : 42 adhérents présents ou représentés.</p>
+            <p class="type d2">Le rapport moral et le rapport financier sont approuvés.</p>
+            <p class="type d3">Le bureau est réélu pour une durée de deux ans.</p>
+            <div class="doc__foot"><span class="badge badge--idle anim d5">Brouillon prêt · à relire</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="cell">
+        <p class="lead"><strong>Trier et répondre.</strong> Demandes entrantes, adhésions, questions fréquentes : classées et préparées pour l'équipe.</p>
+        <div class="panel mini demo" data-demo>
+          <ul class="inbox">
+            <li><span>Demande d'adhésion pour 2027</span><span class="badge badge--ok anim d1">Adhésion</span></li>
+            <li><span>Où trouver mon reçu fiscal ?</span><span class="badge badge--ok anim d2">Don</span></li>
+            <li><span>Je voudrais aider le samedi</span><span class="badge badge--ok anim d3">Bénévolat</span></li>
+            <li><span>Horaires de l'atelier de janvier</span><span class="badge badge--idle anim d4">Réponse préparée</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="cell">
+        <p class="lead"><strong>Automatiser.</strong> Les tâches répétitives entre vos outils : formulaires, tableurs, e-mails, outils de collecte.</p>
+        <div class="panel mini demo flowwrap" data-demo>
+          <ol class="flow">
+            <li class="node anim d1"><span class="mono">1</span>Formulaire d'adhésion</li>
+            <li class="link" aria-hidden="true"><i></i></li>
+            <li class="node anim d2"><span class="mono">2</span>Tableur des membres</li>
+            <li class="link" aria-hidden="true"><i></i></li>
+            <li class="node anim d3"><span class="mono">3</span>E-mail de bienvenue</li>
+          </ol>
+          <p class="flow__note anim d4"><Fragment set:html={check} /> Plus de copier-coller entre vos outils</p>
+        </div>
+      </article>
+
+      <article class="cell">
+        <p class="lead"><strong>Cadrer et former.</strong> Une charte d'usage claire, des règles sur les données personnelles, et des ateliers pour salariés et bénévoles.</p>
+        <div class="panel mini demo" data-demo>
+          <p class="charter__title">Charte IA de l'association</p>
+          <ul class="charter">
+            <li class="anim d1"><span class="box"><Fragment set:html={check} /></span>Aucune donnée personnelle dans un outil grand public</li>
+            <li class="anim d2"><span class="box"><Fragment set:html={check} /></span>Toujours relire avant d'envoyer</li>
+            <li class="anim d3"><span class="box"><Fragment set:html={check} /></span>Liste des outils validés, tenue à jour</li>
+            <li class="anim d4"><span class="box"><Fragment set:html={check} /></span>Atelier de deux heures pour toute l'équipe</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Démarche -->
+  <section id="demarche" class="sec band" aria-labelledby="dem-title">
+    <header class="sec__head pad">
+      <h2 id="dem-title">Démarche</h2>
+      <p class="lead"><strong>Des étapes courtes, des prix clairs.</strong> Vous décidez à chaque étape si vous continuez.</p>
+    </header>
+    <ol class="steps">
+      <li><span class="mono steps__n">01</span><h3>Premier échange</h3><p>Trente minutes pour comprendre vos outils, votre équipe et vos priorités.</p><p class="steps__price">Gratuit</p></li>
+      <li><span class="mono steps__n">02</span><h3>Diagnostic et corrections</h3><p>Un rapport d'une page, trois priorités, puis je corrige avec vous ou votre prestataire.</p><p class="steps__price">À partir de <span class="num">300&nbsp;€</span></p></li>
+      <li><span class="mono steps__n">03</span><h3>Projets IA</h3><p>Atelier découverte, charte d'usage, automatisations sur mesure.</p><p class="steps__price">Sur devis</p></li>
+      <li><span class="mono steps__n">04</span><h3>Suivi</h3><p>Mises à jour, surveillance, arrivées et départs dans l'équipe. Un seul interlocuteur.</p><p class="steps__price">À partir de <span class="num">50&nbsp;€</span>/mois</p></li>
+    </ol>
+  </section>
+
+  <!-- Engagements -->
+  <section class="sec band" aria-labelledby="eng-title">
+    <header class="sec__head pad">
+      <h2 id="eng-title">Mes engagements</h2>
+    </header>
+    <ul class="promises">
+      <li class="lead"><strong>J'explique avant de proposer.</strong> Chaque risque vient avec ce qu'il signifie pour vous et ce qu'il faut faire.</li>
+      <li class="lead"><strong>Rien sans votre accord écrit.</strong> Je ne teste jamais au-delà des informations publiques sans autorisation.</li>
+      <li class="lead"><strong>Vos données restent chez vous.</strong> Pas de revente, pas d'outil imposé, des accès rendus en fin de mission.</li>
+      <li class="lead"><strong>Je reste responsable.</strong> Ce qui est corrigé est vérifié, et vous savez qui appeler.</li>
+    </ul>
+  </section>
+
+  <!-- À propos -->
+  <section id="a-propos" class="sec band" aria-labelledby="about-title">
+    <div class={`about pad${hasPortrait ? ' about--photo' : ''}`}>
+      {hasPortrait && (
+        <figure class="about__fig">
+          <img class="about__photo" src="/portrait.jpg" alt="Xavier Roussel, bras croisés, en chemise bleu marine" width="720" height="900" loading="lazy" decoding="async" />
+        </figure>
+      )}
+      <div class="about__body">
+      <div class="about__intro">
+        <h2 id="about-title">À propos</h2>
+        <p class="lead"><strong>Je suis Xavier Roussel, ingénieur depuis plus de quinze ans.</strong> J'ai passé ma carrière à faire tourner des services dont d'autres dépendent. Aujourd'hui, je mets cette expérience au service des associations et des fondations.</p>
+      </div>
+      <ol class="cv">
+        <li><span class="mono num">2010–2017</span><p><strong>Administrateur systèmes</strong>, Université de Versailles. Hébergement web, sauvegardes, messagerie.</p></li>
+        <li><span class="mono num">2017–</span><p><strong>Ingénieur fondateur</strong>, PubPeer. Seul responsable technique d'une plateforme scientifique utilisée dans le monde entier.</p></li>
+        <li><span class="mono num">2019–2022</span><p><strong>Responsable de l'ingénierie des SI</strong>, Université Paris Cité. Une équipe de dix personnes.</p></li>
+        <li><span class="mono num">2022–2026</span><p><strong>Développeur senior</strong>, Stuart. Paiements, automatisation, infrastructure.</p></li>
+      </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="sec band" aria-labelledby="contact-title">
+    <div class="contact pad">
+      <div>
+        <h2 id="contact-title">Parlons de votre association</h2>
+        <p class="lead contact__p"><strong>Un premier échange de trente minutes, gratuit.</strong> Dites-moi en quelques lignes où vous en êtes, je réponds sous deux jours ouvrés.</p>
+        <p class="contact__mail">Ou écrivez à <a href="mailto:contact@xavrsl.com">contact@xavrsl.com</a></p>
+      </div>
+      <form class="panel form" name="contact" method="POST" action="/merci/" data-netlify="true" netlify-honeypot="adresse-postale">
+        <input type="hidden" name="form-name" value="contact" />
+        <p class="visually-hidden"><label>Ne pas remplir <input name="adresse-postale" tabindex="-1" autocomplete="off" /></label></p>
+        <div class="form__two">
+          <div class="field"><label for="f-nom">Nom</label><input id="f-nom" name="nom" autocomplete="name" required /></div>
+          <div class="field"><label for="f-asso">Association ou fondation</label><input id="f-asso" name="association" autocomplete="organization" required /></div>
+        </div>
+        <div class="field"><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" autocomplete="email" required /></div>
+        <fieldset class="field">
+          <legend>Sujet</legend>
+          <div class="seg">
+            <label><input type="radio" name="sujet" value="Sécurité" checked /><span>Sécurité</span></label>
+            <label><input type="radio" name="sujet" value="IA" /><span>IA</span></label>
+            <label><input type="radio" name="sujet" value="Les deux" /><span>Les deux</span></label>
+            <label><input type="radio" name="sujet" value="Autre" /><span>Autre</span></label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="4" required></textarea></div>
+        <div class="form__end">
+          <button class="btn" type="submit">Envoyer <Fragment set:html={arrow} /></button>
+          <p class="form__legal">Vos informations servent uniquement à vous répondre. <a href="/mentions-legales/#donnees">Détails</a></p>
+        </div>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* ---------- Layout ---------- */
+  .hero { padding-block: clamp(4.5rem, 3rem + 7vw, 9rem) clamp(3rem, 2rem + 4vw, 5rem); }
+  .hero h1 { font-size: var(--step-4); letter-spacing: -0.04em; line-height: 1.05; max-width: 18ch; }
+  .hl { position: relative; isolation: isolate; white-space: nowrap; }
+  .hl::before {
+    content: ''; position: absolute; z-index: -1;
+    left: -0.1em; right: -0.12em; top: 0.34em; bottom: 0;
+    background: url('/img/brush.svg') center / 100% 100% no-repeat;
+    transform: rotate(-1.2deg);
+  }
+  .hl--2::before { left: -0.08em; right: -0.1em; transform: rotate(0.8deg) scaleY(0.94); }
+  :global(html.js) .hl::before { clip-path: inset(0 100% 0 0); animation: brush 0.7s cubic-bezier(.3,.7,.2,1) 0.35s forwards; }
+  :global(html.js) .hl--2::before { animation-delay: 0.85s; }
+  @keyframes brush { to { clip-path: inset(0 0 0 0); } }
+  .hero__sub { margin-top: 1.5rem; font-size: var(--step-1); color: var(--ink-2); max-width: 40rem; }
+  .hero__actions { margin-top: 2.25rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+  .stage { padding: clamp(1rem, 0.5rem + 2vw, 2rem); background: linear-gradient(var(--sunk), var(--bg)); }
+
+  .finding { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.75rem 2rem; padding-block: 1.75rem; }
+  .finding p:first-child { font-size: var(--step-1); font-weight: 500; letter-spacing: -0.01em; }
+  .finding .num { color: var(--danger); }
+  .finding .mono { color: var(--ink-3); }
+
+  .sec__head { padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem) clamp(2rem, 1.5rem + 2vw, 3rem); max-width: 48rem; }
+  .sec__head h2 { font-size: var(--step-3); letter-spacing: -0.035em; }
+  .sec__head .lead { margin-top: 0.9rem; font-size: var(--step-1); }
+
+  .cells { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+  .cell { min-width: 0; padding: clamp(1.5rem, 1rem + 2vw, 2.5rem) var(--pad); display: flex; flex-direction: column; gap: 1.75rem; }
+  .cell:nth-child(odd) { border-right: 1px solid var(--line); }
+  .cell:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .cell > .lead { max-width: 34rem; }
+  .mini { margin-top: auto; padding: 1rem; }
+
+  /* ---------- Hero scan demo ---------- */
+  .scan { max-width: 60rem; margin-inline: auto; }
+  .win { display: flex; align-items: center; gap: 0.9rem; padding: 0.7rem 1rem; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .win__dots { display: flex; gap: 6px; }
+  .win__dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-2); }
+  .win__title { color: var(--ink-2); }
+  .win__tag { margin-left: auto; }
+  .scan__rows { list-style: none; margin: 0; padding: 0.5rem 0; }
+  .scan__row { display: grid; grid-template-columns: 3.25rem 9.5rem minmax(0, 1fr) auto; align-items: center; gap: 1rem; padding: 0.6rem 1rem; font-size: 0.925rem; }
+  .scan__row + .scan__row { border-top: 1px solid var(--line); }
+  .scan__t { color: var(--ink-3); }
+  .scan__k { font-weight: 500; }
+  .scan__v { color: var(--ink-2); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .swap { display: grid; justify-items: end; }
+  .swap > * { grid-area: 1 / 1; }
+  .badge :global(svg) { width: 11px; height: 11px; }
+  .spin { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--line-2); border-top-color: var(--ink-2); }
+  .scan__foot { border-top: 1px solid var(--line); padding: 0.9rem 1rem 1rem; display: grid; grid-template-columns: 1fr auto; gap: 0.6rem 1rem; align-items: center; background: var(--surface); }
+  .bar { grid-column: 1 / -1; height: 4px; border-radius: 4px; background: var(--sunk); overflow: hidden; }
+  .bar__fill { display: block; height: 100%; background: var(--ink); transform-origin: left; }
+  .scan__done { font-size: 0.925rem; color: var(--ink-2); }
+  .scan__done strong { color: var(--ink); font-weight: 500; }
+  .scan__note { color: var(--ink-3); }
+
+  /* ---------- Mini demos ---------- */
+  .mail { list-style: none; margin: 0; padding: 0; }
+  .mail__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.5rem 1rem; padding-block: 0.75rem; }
+  .mail__row + .mail__row { border-top: 1px solid var(--line); }
+  .mail__from { color: var(--ink-3); }
+  .mail__subj { font-size: 0.925rem; font-weight: 500; }
+  .mail__auth { display: flex; gap: 0.35rem; align-items: center; justify-content: flex-end; }
+  .mail__res { grid-column: 1 / -1; justify-self: start; }
+
+  .team { list-style: none; margin: 0; padding: 0; }
+  .team li { display: grid; grid-template-columns: auto 1fr auto; gap: 0.75rem; align-items: center; padding-block: 0.55rem; font-size: 0.925rem; font-weight: 500; }
+  .team li + li { border-top: 1px solid var(--line); }
+  .team em { display: block; font-style: normal; font-weight: 400; font-size: 0.8rem; color: var(--ink-3); }
+  .av { width: 1.9rem; height: 1.9rem; border-radius: 50%; display: grid; place-items: center; background: var(--sunk); border: 1px solid var(--line); font-size: 0.8rem; color: var(--ink-2); }
+  .team__gone { color: var(--ink-3); }
+  .tg { width: 2rem; height: 1.15rem; border-radius: 1rem; background: var(--accent); position: relative; }
+  .tg i { position: absolute; top: 2px; left: 2px; width: calc(1.15rem - 4px); height: calc(1.15rem - 4px); border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.2); transform: translateX(0.85rem); }
+
+  .log { list-style: none; margin: 0; padding: 0; color: var(--ink-2); }
+  .log li { display: grid; grid-template-columns: 3rem 1fr auto; gap: 0.75rem; padding-block: 0.45rem; }
+  .log li + li { border-top: 1px dashed var(--line); }
+  .log span { color: var(--ink-3); }
+  .log b { font-weight: 500; text-transform: uppercase; }
+  .log .ok { color: var(--accent); }
+  .uptime { display: grid; grid-template-columns: repeat(30, 1fr); gap: 3px; margin-top: 0.9rem; }
+  .uptime i { height: 1.4rem; border-radius: 2px; background: #bfe2d2; }
+
+  .reg { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .reg th { text-align: left; font: 500 var(--step--2)/1 var(--mono); color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.04em; padding: 0 0 0.6rem; border-bottom: 1px solid var(--line); }
+  .reg td { padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+  .reg tr:last-child td { border-bottom: 0; }
+  .reg td:first-child { font-weight: 500; }
+  .reg td:nth-child(2) { color: var(--ink-2); }
+
+  .doc { font-size: 0.925rem; }
+  .doc__subj { font-weight: 500; padding-bottom: 0.65rem; margin-bottom: 0.65rem; border-bottom: 1px solid var(--line); }
+  .doc .type { color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .doc .type + .type { margin-top: 0.3rem; }
+  .doc__foot { margin-top: 0.9rem; }
+
+  .inbox { list-style: none; margin: 0; padding: 0; font-size: 0.925rem; }
+  .inbox li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 0.55rem; }
+  .inbox li + li { border-top: 1px solid var(--line); }
+
+  .flowwrap { display: grid; gap: 1rem; }
+  .flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 2rem 1fr 2rem 1fr; align-items: center; }
+  .node { border: 1px solid var(--line-2); border-radius: 8px; padding: 0.7rem; font-size: 0.85rem; font-weight: 500; line-height: 1.3; background: var(--surface); }
+  .node span { display: block; color: var(--ink-3); margin-bottom: 0.25rem; }
+  .link { height: 1px; background: var(--line-2); position: relative; overflow: visible; }
+  .link i { position: absolute; top: -3px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); opacity: 0; }
+  .flow__note { display: flex; align-items: center; gap: 0.4rem; font-size: 0.875rem; color: var(--accent); }
+  .flow__note :global(svg) { width: 13px; height: 13px; }
+
+  .charter__title { font-weight: 500; font-size: 0.925rem; padding-bottom: 0.65rem; margin-bottom: 0.35rem; border-bottom: 1px solid var(--line); }
+  .charter { list-style: none; margin: 0; padding: 0; font-size: 0.9rem; color: var(--ink-2); }
+  .charter li { display: flex; gap: 0.6rem; align-items: center; padding-block: 0.4rem; }
+  .box { flex: none; width: 1.05rem; height: 1.05rem; border-radius: 4px; background: var(--ink); color: #fff; display: grid; place-items: center; }
+  .box :global(svg) { width: 10px; height: 10px; }
+
+  /* ---------- Steps, promises ---------- */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+  .steps li { padding: 1.75rem var(--pad) 2.25rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .steps li + li { border-left: 1px solid var(--line); }
+  .steps__n { color: var(--ink-3); margin-bottom: 0.75rem; }
+  .steps h3 { font-size: var(--step-1); letter-spacing: -0.015em; }
+  .steps p { color: var(--ink-2); font-size: 0.95rem; }
+  .steps__price { margin-top: auto !important; padding-top: 1.25rem; color: var(--ink) !important; font-weight: 500; }
+
+  .promises { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+  .promises li { padding: 1.75rem var(--pad); }
+  .promises li:nth-child(odd) { border-right: 1px solid var(--line); }
+  .promises li:nth-child(n+3) { border-top: 1px solid var(--line); }
+
+  /* ---------- About ---------- */
+  .about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2.5rem clamp(2rem, 6vw, 5rem); padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem); }
+  .about h2 { font-size: var(--step-3); letter-spacing: -0.035em; }
+  .about__intro .lead { margin-top: 0.9rem; font-size: var(--step-1); max-width: 30rem; }
+  .about--photo { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: start; }
+  .about__body { display: grid; gap: 2rem; }
+  .about:not(.about--photo) .about__body { display: contents; }
+  .about__fig { margin: 0; }
+  .about__photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(22,22,26,.04), 0 12px 32px -16px rgba(22,22,26,.18); }
+  .cv { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .cv li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding-block: 0.95rem; border-bottom: 1px solid var(--line); }
+  .cv .mono { color: var(--ink-3); padding-top: 0.2rem; }
+  .cv p { color: var(--ink-2); font-size: 0.95rem; }
+  .cv strong { color: var(--ink); font-weight: 500; }
+
+  /* ---------- Contact ---------- */
+  .contact { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2.5rem clamp(2rem, 6vw, 5rem); padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem); }
+  .contact h2 { font-size: var(--step-3); letter-spacing: -0.035em; max-width: 14ch; }
+  .contact__p { margin-top: 0.9rem; font-size: var(--step-1); max-width: 28rem; }
+  .contact__mail { margin-top: 1.25rem; color: var(--ink-2); }
+  .contact__mail a { color: var(--ink); font-weight: 500; }
+  .form { padding: 1.5rem; display: grid; gap: 1.1rem; }
+  .form__two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+  .field { display: grid; gap: 0.4rem; margin: 0; padding: 0; border: 0; min-width: 0; }
+  .field label, .field legend { font-size: var(--step--1); font-weight: 500; padding: 0; }
+  .field input, .field textarea { font: inherit; font-size: 0.95rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line-2); border-radius: 6px; padding: 0.6rem 0.75rem; width: 100%; transition: border-color .15s, box-shadow .15s; }
+  .field input:hover, .field textarea:hover { border-color: #b9b9c2; }
+  .field input:focus-visible, .field textarea:focus-visible { outline: none; border-color: var(--focus); box-shadow: 0 0 0 3px rgba(47, 111, 219, .18); }
+  .field input:user-invalid, .field textarea:user-invalid { border-color: var(--danger); }
+  .field textarea { resize: vertical; min-height: 7rem; }
+  .seg { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.25rem; margin-top: 0.4rem; background: var(--sunk); border: 1px solid var(--line); border-radius: 8px; justify-self: start; }
+  .seg label { position: relative; cursor: pointer; }
+  .seg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .seg span { display: block; padding: 0.4rem 0.85rem; border-radius: 6px; font-size: 0.875rem; color: var(--ink-2); transition: background-color .15s, color .15s, box-shadow .15s; }
+  .seg input:checked + span { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(22,22,26,.08), 0 0 0 1px var(--line); }
+  .seg input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 1px; }
+  .form__end { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 0.25rem; }
+  .form__legal { font-size: var(--step--1); color: var(--ink-3); }
+
+  /* ---------- Motion: demos play once when visible (see /js/demos.js) ---------- */
+  :global(html.js) .demo .anim { animation: rise .6s var(--ease) both paused; }
+  :global(html.js) .demo .pend { animation: fadeout .25s ease-out both paused; }
+  :global(html.js) .demo .res { animation: pop .45s var(--ease) both paused; }
+  :global(html.js) .demo .spin { animation: spin .8s linear infinite; }
+  :global(html.js) .demo .type { animation: type 1.1s steps(40, end) both paused; }
+  :global(html.js) .demo .anim-tg { animation: tgbg .35s ease-out both paused; }
+  :global(html.js) .demo .anim-tg i { animation: tgknob .35s var(--ease) both paused; animation-delay: inherit; }
+  :global(html.js) .demo .bar__fill { animation: grow 3.6s cubic-bezier(.45,.05,.3,1) both paused; }
+  :global(html.js) .demo.is-on .anim,
+  :global(html.js) .demo.is-on .pend,
+  :global(html.js) .demo.is-on .res,
+  :global(html.js) .demo.is-on .type,
+  :global(html.js) .demo.is-on .anim-tg,
+  :global(html.js) .demo.is-on .anim-tg i,
+  :global(html.js) .demo.is-on .bar__fill { animation-play-state: running; }
+  :global(html.js) .demo.is-on .link i { animation: travel 2.4s ease-in-out 1.6s infinite; }
+  :global(html.js) .demo.is-on .link + .node + .link i { animation-delay: 2.4s; }
+
+  .d1 { animation-delay: .15s !important; }
+  .d2 { animation-delay: .55s !important; }
+  .d3 { animation-delay: .95s !important; }
+  .d4 { animation-delay: 1.35s !important; }
+  .d5 { animation-delay: 1.75s !important; }
+  .d6 { animation-delay: 2.15s !important; }
+  .d7 { animation-delay: 2.55s !important; }
+  .d9 { animation-delay: 3.6s !important; }
+  .scan .pend.d1, .scan .res.d1 { animation-delay: .6s !important; }
+  .scan .pend.d2, .scan .res.d2 { animation-delay: 1s !important; }
+  .scan .pend.d3, .scan .res.d3 { animation-delay: 1.4s !important; }
+  .scan .pend.d4, .scan .res.d4 { animation-delay: 1.8s !important; }
+  .scan .pend.d5, .scan .res.d5 { animation-delay: 2.2s !important; }
+  .scan .pend.d6, .scan .res.d6 { animation-delay: 2.6s !important; }
+  .scan .pend.d7, .scan .res.d7 { animation-delay: 3s !important; }
+  .scan .scan__row.d1 { animation-delay: .1s !important; }
+  .scan .scan__row.d2 { animation-delay: .5s !important; }
+  .scan .scan__row.d3 { animation-delay: .9s !important; }
+  .scan .scan__row.d4 { animation-delay: 1.3s !important; }
+  .scan .scan__row.d5 { animation-delay: 1.7s !important; }
+  .scan .scan__row.d6 { animation-delay: 2.1s !important; }
+  .scan .scan__row.d7 { animation-delay: 2.5s !important; }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); filter: blur(2px); } }
+  @keyframes pop { from { opacity: 0; transform: scale(.92); } }
+  @keyframes fadeout { 0% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes type { from { clip-path: inset(0 100% 0 0); } }
+  @keyframes tgbg { from { background: var(--line-2); } }
+  @keyframes tgknob { from { transform: translateX(0); } }
+  @keyframes grow { from { transform: scaleX(0); } }
+  @keyframes travel { 0% { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: calc(100% - 7px); opacity: 0; } }
+
+  /* Without JS, the pending badge is hidden and results show directly */
+  :global(html:not(.js)) .pend { visibility: hidden; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 860px) {
+    .cells, .promises { grid-template-columns: minmax(0, 1fr); }
+    .cell:nth-child(odd), .promises li:nth-child(odd) { border-right: 0; }
+    .cell + .cell, .promises li + li { border-top: 1px solid var(--line); }
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .steps li:nth-child(3) { border-left: 0; }
+    .steps li:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .about, .about--photo, .contact { grid-template-columns: 1fr; }
+    .about__fig { max-width: 20rem; }
+    .br { display: none; }
+  }
+  @media (max-width: 640px) {
+    .scan__row { grid-template-columns: minmax(0, 1fr) auto; gap: 0.15rem 0.75rem; }
+    .scan__t { display: none; }
+    .scan__v { grid-column: 1; grid-row: 2; font-size: 0.85rem; white-space: normal; }
+    .swap { grid-row: 1 / span 2; grid-column: 2; }
+    .win__tag { display: none; }
+    .flow { grid-template-columns: 1fr; gap: 0; }
+    .link { width: 1px; height: 1.25rem; justify-self: center; }
+    .link i { display: none; }
+    .form__two { grid-template-columns: 1fr; }
+    .scan__foot { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 520px) {
+    .steps { grid-template-columns: 1fr; }
+    .steps li + li { border-left: 0; border-top: 1px solid var(--line); }
+    .mail__row { grid-template-columns: 1fr; }
+    .mail__auth { justify-content: flex-start; }
+    .cv li { grid-template-columns: 1fr; gap: 0.25rem; }
+  }
+</style>

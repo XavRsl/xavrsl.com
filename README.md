@@ -1,0 +1,57 @@
+# xavrsl.com
+
+Website of Xavier Roussel, freelance engineer helping French associations and foundations with digital security and AI.
+
+Live site: [xavrsl.com](https://xavrsl.com)
+
+## Features
+
+- Single landing page in French: security, AI, approach and pricing, about, contact.
+- Animated product-style demos in pure CSS, played once when they scroll into view.
+- Contact form handled by Netlify Forms, with a honeypot field against spam.
+- Legal notice page (`/mentions-legales/`) and a thank-you page (`/merci/`).
+
+## Privacy and security
+
+- No cookies, no analytics, no third-party scripts or fonts.
+- One small first-party script (`public/js/demos.js`). Without it, or with reduced motion, every demo shows its final state.
+- Strict security headers in `netlify.toml`: Content Security Policy without `unsafe-inline`, HSTS, `nosniff`, Referrer-Policy, Permissions-Policy.
+
+## Stack
+
+- [Astro](https://astro.build) static site, Node 22 (`.nvmrc`).
+- Self-hosted Geist and Geist Mono variable fonts.
+- Hosted on [Netlify](https://www.netlify.com).
+
+## Project structure
+
+```text
+public/          Static files: fonts, images, demo script, favicon
+src/layouts/     Base layout: head, header, footer
+src/pages/       index, mentions-legales, merci
+src/styles/      Global styles and design tokens
+DESIGN.md        Design system: colours, type, layout, motion
+PRODUCT.md       Audience, offer and content rules
+netlify.toml     Build settings and HTTP headers
+```
+
+## Development
+
+```bash
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # static output in dist/
+npm run preview   # serve dist/ locally
+```
+
+## Deployment
+
+Every push to `main` is built and deployed by Netlify (`npm run build`, publish `dist/`).
+
+## Contributing
+
+This is a personal website. Issues and pull requests are not accepted.
+
+## License
+
+© Xavier Roussel. All rights reserved. Text, photos and design may not be reused without permission.

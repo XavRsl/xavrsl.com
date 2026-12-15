@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Mentions légales · Xavier Roussel" description="Mentions légales et données personnelles du site xavrsl.com.">
+  <article class="pad legal">
+    <h1>Mentions légales</h1>
+
+    <h2>Éditeur</h2>
+    <p>Xavier Roussel, <!-- TODO: statut (ex. entrepreneur individuel) et numéro SIRET --> [statut et SIRET à compléter].<br />
+    Contact&nbsp;: <a href="mailto:contact@xavrsl.com">contact@xavrsl.com</a><br />
+    Directeur de la publication&nbsp;: Xavier Roussel.</p>
+
+    <h2>Hébergement</h2>
+    <p>Netlify, Inc., San Francisco, Californie, États-Unis. <a href="https://www.netlify.com">netlify.com</a></p>
+
+    <h2 id="donnees">Données personnelles</h2>
+    <p>Le formulaire de contact collecte votre nom, le nom de votre structure, votre adresse e-mail et votre message. Ces informations servent uniquement à vous répondre et ne sont ni revendues ni utilisées à des fins publicitaires.</p>
+    <p>Elles sont transmises via le service de formulaires de Netlify, puis conservées au maximum douze mois après notre dernier échange.</p>
+    <p>Vous pouvez demander l'accès, la rectification ou la suppression de vos données en écrivant à <a href="mailto:contact@xavrsl.com">contact@xavrsl.com</a>. Vous pouvez aussi saisir la <a href="https://www.cnil.fr">CNIL</a>.</p>
+
+    <h2>Cookies et mesure d'audience</h2>
+    <p>Ce site ne dépose aucun cookie, n'utilise aucun outil de mesure d'audience et ne charge aucun script tiers.</p>
+  </article>
+</Base>
+
+<style>
+  .legal { padding-block: clamp(3.5rem, 8vw, 7rem); max-width: 48rem; }
+  .legal h1 { font-size: var(--step-3); font-weight: 450; }
+  .legal h2 { font-size: var(--step-1); font-weight: 600; margin-top: 2.6rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+  .legal p { margin-top: 0.8rem; color: var(--ink-2); max-width: 65ch; }
+</style>

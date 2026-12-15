@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Message envoyé · Xavier Roussel" description="Votre message a bien été envoyé.">
+  <section class="pad page">
+    <h1>Merci, votre message est bien arrivé.</h1>
+    <p>Je vous réponds sous deux jours ouvrés pour fixer un premier échange. Si c'est urgent, écrivez à <a href="mailto:contact@xavrsl.com">contact@xavrsl.com</a>.</p>
+    <p><a class="link-arrow" href="/">Retour à l'accueil</a></p>
+  </section>
+</Base>
+
+<style>
+  .page { padding-block: clamp(4rem, 10vw, 9rem); max-width: 48rem; }
+  .page h1 { font-size: var(--step-3); font-weight: 450; }
+  .page p { margin-top: 1.4rem; color: var(--ink-2); }
+</style>

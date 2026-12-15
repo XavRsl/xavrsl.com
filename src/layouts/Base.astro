@@ -1,0 +1,86 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const nav = [
+  { href: '/#securite', label: 'Sécurité' },
+  { href: '/#ia', label: 'IA' },
+  { href: '/#demarche', label: 'Démarche' },
+  { href: '/#a-propos', label: 'À propos' },
+];
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline src="/js/demos.js"></script>
+    <meta name="theme-color" content="#fbfbfc" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+  </head>
+  <body>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <header class="head">
+      <div class="frame head__row pad">
+        <a class="brand" href="/" aria-label="Xavier Roussel, accueil">
+          <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5" fill="#16161a"/><path d="M7.5 7.5l9 9M16.5 7.5l-9 9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <span>Xavier Roussel</span>
+        </a>
+        <nav class="head__nav" aria-label="Navigation principale">
+          <ul>{nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul>
+        </nav>
+        <a class="btn btn--sm head__cta" href="/#contact">Prendre rendez-vous</a>
+      </div>
+    </header>
+    <main id="contenu" class="frame">
+      <slot />
+    </main>
+    <footer class="foot">
+      <div class="frame pad foot__row">
+        <p><strong>Xavier Roussel</strong> · Sécurité numérique et IA pour les associations et fondations · Asnières-sur-Seine et Paris</p>
+        <ul>
+          <li><a href="mailto:contact@xavrsl.com">contact@xavrsl.com</a></li>
+          <li><a href="https://www.linkedin.com/in/xavrsl" rel="me">LinkedIn</a></li>
+          <li><a href="/mentions-legales/">Mentions légales</a></li>
+        </ul>
+        <p class="foot__note mono">Aucun cookie · aucune mesure d'audience · aucun script tiers</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .head { position: sticky; top: 0; z-index: 20; background: rgba(251, 251, 252, 0.86); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line); }
+  .head__row { display: flex; align-items: center; gap: 2rem; height: 4rem; }
+  .brand { display: inline-flex; align-items: center; gap: 0.6rem; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; }
+  .brand__mark { width: 1.6rem; height: 1.6rem; }
+  .head__nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.25rem; }
+  .head__nav a { display: block; padding: 0.4rem 0.7rem; border-radius: 6px; font-size: 0.925rem; color: var(--ink-2); text-decoration: none; transition: color .15s, background-color .15s; }
+  .head__nav a:hover { color: var(--ink); background: var(--sunk); }
+  .head__cta { margin-left: auto; }
+
+  .foot { border-top: 1px solid var(--line); font-size: var(--step--1); color: var(--ink-2); }
+  .foot__row { display: grid; grid-template-columns: 1fr auto; gap: 1rem 2rem; padding-block: 2rem; }
+  .foot strong { color: var(--ink); font-weight: 500; }
+  .foot ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; }
+  .foot__note { grid-column: 1 / -1; color: var(--ink-3); padding-top: 1rem; border-top: 1px solid var(--line); }
+
+  @media (max-width: 860px) {
+    .head__nav { display: none; }
+    .foot__row { grid-template-columns: 1fr; }
+  }
+</style>
