@@ -38,7 +38,7 @@ Always works with written authorization; never tests beyond public information w
 
 - Language: French.
 - Contact: contact@xavrsl.com (forwarded via ImprovMX). Netlify Forms available.
-- Legal notices page needed; business identifiers (SIRET, status) not yet known: leave as clearly marked placeholders.
+- Legal notice page: `/mentions-legales/` (`src/pages/mentions-legales.astro`), with SIREN 521 342 246. Legal status still to confirm: do not state one until then.
 - Prices are starting points, still being tested. AI offer has no price yet: "sur devis" until decided.
 - Must look professional (user feedback: the "carnet de santé" sketch felt too limited and not pro enough).
 
