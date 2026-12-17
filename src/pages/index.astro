@@ -1,5 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
+import { getPosts, topicBadge, readingTime } from '../lib/blog';
+
+// Hand-picked articles for the "À lire" section, one per topic
+const featured = ['spf-dkim-dmarc', 'ia-et-valeurs-associatives', 'offres-numeriques-associations'];
+const posts = await getPosts();
+const reads = featured.map((id) => {
+  const post = posts.find((p) => p.id === id);
+  if (!post) throw new Error(`Featured article not found: ${id}`);
+  return post;
+});
 
 const hasPortrait = true;
 const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -70,7 +80,7 @@ const scan = [
     </header>
     <div class="cells">
       <article class="cell">
-        <p class="lead"><strong>E-mails.</strong> Réglages SPF, DKIM et DMARC : vos messages arrivent, et les faux sont rejetés.</p>
+        <p class="lead"><strong>E-mails.</strong> Réglages SPF, DKIM et DMARC : vos messages arrivent, et les faux sont rejetés. <a href="/blog/spf-dkim-dmarc/">Comprendre ces réglages</a></p>
         <div class="panel mini demo" data-demo>
           <ul class="mail">
             <li class="mail__row">
@@ -88,7 +98,7 @@ const scan = [
       </article>
 
       <article class="cell">
-        <p class="lead"><strong>Comptes et accès.</strong> Double authentification pour toute l'équipe, et départ propre des bénévoles.</p>
+        <p class="lead"><strong>Comptes et accès.</strong> Double authentification pour toute l'équipe, et départ propre des bénévoles. <a href="/blog/gestionnaire-mots-de-passe/">Partager ses mots de passe</a></p>
         <div class="panel mini demo" data-demo>
           <ul class="team">
             <li><span class="av" aria-hidden="true">C</span><span>Claire<em>Présidente</em></span><span class="tg anim-tg d1" aria-label="Double authentification activée"><i></i></span></li>
@@ -115,7 +125,7 @@ const scan = [
       </article>
 
       <article class="cell">
-        <p class="lead"><strong>Données.</strong> Où sont les données de vos adhérents et donateurs, qui y accède, et ce que le RGPD vous demande vraiment.</p>
+        <p class="lead"><strong>Données.</strong> Où sont les données de vos adhérents et donateurs, qui y accède, et ce que le RGPD vous demande vraiment. <a href="/blog/suivre-ses-contacts-sans-crm/">Bien tenir ses contacts</a></p>
         <div class="panel mini demo" data-demo>
           <table class="reg">
             <thead><tr><th>Données</th><th>Où</th><th>Accès</th></tr></thead>
@@ -177,7 +187,7 @@ const scan = [
       </article>
 
       <article class="cell">
-        <p class="lead"><strong>Cadrer et former.</strong> Une charte d'usage claire, des règles sur les données personnelles, et des ateliers pour salariés et bénévoles.</p>
+        <p class="lead"><strong>Cadrer et former.</strong> Une charte d'usage claire, des règles sur les données personnelles, et des ateliers pour salariés et bénévoles. <a href="/blog/benevoles-utilisent-deja-ia/">Par où commencer</a></p>
         <div class="panel mini demo" data-demo>
           <p class="charter__title">Charte IA de l'association</p>
           <ul class="charter">
@@ -253,6 +263,24 @@ const scan = [
     </div>
   </section>
 
+  <!-- À lire -->
+  <section class="sec band" aria-labelledby="lire-title">
+    <header class="sec__head pad">
+      <h2 id="lire-title">À lire</h2>
+      <p class="lead"><strong>Des conseils à appliquer vous-même.</strong> Courts, gratuits et sans jargon.</p>
+      <p class="reads__all"><a href="/blog/">Tous les articles</a></p>
+    </header>
+    <ul class="reads">
+      {reads.map((post) => (
+        <li>
+          <p class="reads__meta"><span class={`badge ${topicBadge[post.data.topic]}`}>{post.data.topic}</span><span class="num">{readingTime(post)} min de lecture</span></p>
+          <h3><a href={`/blog/${post.id}/`}>{post.data.title}</a></h3>
+          <p>{post.data.description}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
   <!-- Contact -->
   <section id="contact" class="sec band" aria-labelledby="contact-title">
     <div class="contact pad">
@@ -324,6 +352,8 @@ const scan = [
   .cell:nth-child(odd) { border-right: 1px solid var(--line); }
   .cell:nth-child(n+3) { border-top: 1px solid var(--line); }
   .cell > .lead { max-width: 34rem; }
+  /* Article links never break in the middle */
+  .cell > .lead a, .resp__head a { white-space: nowrap; }
   .mini { margin-top: auto; padding: 1rem; }
 
   /* ---------- Hero scan demo ---------- */
@@ -445,6 +475,21 @@ const scan = [
   .cv p { color: var(--ink-2); font-size: 0.95rem; }
   .cv strong { color: var(--ink); font-weight: 500; }
 
+  /* ---------- Reads ---------- */
+  .reads__all { margin-top: 1rem; font-weight: 500; }
+  .reads { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+  .reads li { position: relative; padding: 1.75rem var(--pad) 2.25rem; display: flex; flex-direction: column; gap: 0.6rem; transition: background-color .2s var(--ease); }
+  .reads li:hover { background: var(--mint-soft); }
+  .reads li + li { border-left: 1px solid var(--line); }
+  .reads h3 { font-size: var(--step-1); letter-spacing: -0.015em; line-height: 1.3; }
+  .reads h3 a { text-decoration: none; }
+  /* The whole cell is clickable, with one link for screen readers */
+  .reads h3 a::after { content: ''; position: absolute; inset: 0; }
+  .reads h3 a:focus-visible { outline: none; }
+  .reads li:has(a:focus-visible) { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .reads p { color: var(--ink-2); font-size: 0.95rem; }
+  .reads .reads__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-bottom: 0.5rem; font-size: var(--step--1); color: var(--ink-3); }
+
   /* ---------- Contact ---------- */
   #contact { background: var(--mint-soft); }
   .contact { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2.5rem clamp(2rem, 6vw, 5rem); padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem); }
@@ -535,6 +580,8 @@ const scan = [
     .steps li:nth-child(n+3) { border-top: 1px solid var(--line); }
     .about, .about--photo, .contact { grid-template-columns: 1fr; }
     .about__fig { max-width: 20rem; }
+    .reads { grid-template-columns: minmax(0, 1fr); }
+    .reads li + li { border-left: 0; border-top: 1px solid var(--line); }
     .br { display: none; }
   }
   @media (max-width: 640px) {
