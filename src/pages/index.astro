@@ -154,9 +154,9 @@ const scan = [
         <p class="lead"><strong>Trier et répondre.</strong> Demandes entrantes, adhésions, questions fréquentes : classées et préparées pour l'équipe.</p>
         <div class="panel mini demo" data-demo>
           <ul class="inbox">
-            <li><span>Demande d'adhésion pour 2027</span><span class="badge badge--ok anim d1">Adhésion</span></li>
-            <li><span>Où trouver mon reçu fiscal ?</span><span class="badge badge--ok anim d2">Don</span></li>
-            <li><span>Je voudrais aider le samedi</span><span class="badge badge--ok anim d3">Bénévolat</span></li>
+            <li><span>Demande d'adhésion pour 2027</span><span class="badge badge--lilac anim d1">Adhésion</span></li>
+            <li><span>Où trouver mon reçu fiscal ?</span><span class="badge badge--sun anim d2">Don</span></li>
+            <li><span>Je voudrais aider le samedi</span><span class="badge badge--mint anim d3">Bénévolat</span></li>
             <li><span>Horaires de l'atelier de janvier</span><span class="badge badge--idle anim d4">Réponse préparée</span></li>
           </ul>
         </div>
@@ -198,7 +198,7 @@ const scan = [
       <p class="lead"><strong>Des étapes courtes, des prix clairs.</strong> Vous décidez à chaque étape si vous continuez.</p>
     </header>
     <ol class="steps">
-      <li><span class="mono steps__n">01</span><h3>Premier échange</h3><p>Trente minutes pour comprendre vos outils, votre équipe et vos priorités.</p><p class="steps__price">Gratuit</p></li>
+      <li><span class="mono steps__n">01</span><h3>Premier échange</h3><p>Trente minutes pour comprendre vos outils, votre équipe et vos priorités.</p><p class="steps__price"><span class="mark">Gratuit</span></p></li>
       <li><span class="mono steps__n">02</span><h3>Diagnostic et corrections</h3><p>Un rapport d'une page, trois priorités, puis je corrige avec vous ou votre prestataire.</p><p class="steps__price">À partir de <span class="num">300&nbsp;€</span></p></li>
       <li><span class="mono steps__n">03</span><h3>Projets IA</h3><p>Atelier découverte, charte d'usage, automatisations sur mesure.</p><p class="steps__price">Sur devis</p></li>
       <li><span class="mono steps__n">04</span><h3>Suivi</h3><p>Mises à jour, surveillance, arrivées et départs dans l'équipe. Un seul interlocuteur.</p><p class="steps__price">À partir de <span class="num">50&nbsp;€</span>/mois</p></li>
@@ -246,7 +246,7 @@ const scan = [
     <div class="contact pad">
       <div>
         <h2 id="contact-title">Parlons de votre association</h2>
-        <p class="lead contact__p"><strong>Un premier échange de trente minutes, gratuit.</strong> Dites-moi en quelques lignes où vous en êtes, je réponds sous deux jours ouvrés.</p>
+        <p class="lead contact__p"><strong>Un premier échange de trente minutes, <span class="mark">gratuit</span>.</strong> Dites-moi en quelques lignes où vous en êtes, je réponds sous deux jours ouvrés.</p>
         <p class="contact__mail">Ou écrivez à <a href="mailto:contact@xavrsl.com">contact@xavrsl.com</a></p>
       </div>
       <form class="panel form" name="contact" method="POST" action="/merci/" data-netlify="true" netlify-honeypot="adresse-postale">
@@ -291,10 +291,12 @@ const scan = [
   :global(html.js) .hl::before { clip-path: inset(0 100% 0 0); animation: brush 0.7s cubic-bezier(.3,.7,.2,1) 0.35s forwards; }
   :global(html.js) .hl--2::before { animation-delay: 0.85s; }
   @keyframes brush { to { clip-path: inset(0 0 0 0); } }
+  /* Still version of the hero brush, for the word that matters in running text */
+  .mark { margin-inline: -0.25em; padding: 0.1em 0.25em; background: url('/img/brush.svg') center / 100% 100% no-repeat; }
   .hero__sub { margin-top: 1.5rem; font-size: var(--step-1); color: var(--ink-2); max-width: 40rem; }
   .hero__actions { margin-top: 2.25rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
-  .stage { padding: clamp(1rem, 0.5rem + 2vw, 2rem); background: linear-gradient(var(--sunk), var(--bg)); }
+  .stage { padding: clamp(1rem, 0.5rem + 2vw, 2rem); background: linear-gradient(var(--mint), var(--mint-soft)); }
 
   .finding { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.75rem 2rem; padding-block: 1.75rem; }
   .finding p:first-child { font-size: var(--step-1); font-weight: 500; letter-spacing: -0.01em; }
@@ -331,7 +333,7 @@ const scan = [
   .spin { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--line-2); border-top-color: var(--ink-2); }
   .scan__foot { border-top: 1px solid var(--line); padding: 0.9rem 1rem 1rem; display: grid; grid-template-columns: 1fr auto; gap: 0.6rem 1rem; align-items: center; background: var(--surface); }
   .bar { grid-column: 1 / -1; height: 4px; border-radius: 4px; background: var(--sunk); overflow: hidden; }
-  .bar__fill { display: block; height: 100%; background: var(--ink); transform-origin: left; }
+  .bar__fill { display: block; height: 100%; background: var(--accent); transform-origin: left; }
   .scan__done { font-size: 0.925rem; color: var(--ink-2); }
   .scan__done strong { color: var(--ink); font-weight: 500; }
   .scan__note { color: var(--ink-3); }
@@ -350,6 +352,9 @@ const scan = [
   .team li + li { border-top: 1px solid var(--line); }
   .team em { display: block; font-style: normal; font-weight: 400; font-size: 0.8rem; color: var(--ink-3); }
   .av { width: 1.9rem; height: 1.9rem; border-radius: 50%; display: grid; place-items: center; background: var(--sunk); border: 1px solid var(--line); font-size: 0.8rem; color: var(--ink-2); }
+  .team li:nth-child(1) .av { background: var(--mint); border-color: transparent; color: var(--forest); }
+  .team li:nth-child(2) .av { background: var(--lilac); border-color: transparent; color: var(--lilac-ink); }
+  .team li:nth-child(3) .av { background: var(--sun); border-color: transparent; color: var(--sun-ink); }
   .team__gone { color: var(--ink-3); }
   .tg { width: 2rem; height: 1.15rem; border-radius: 1rem; background: var(--accent); position: relative; }
   .tg i { position: absolute; top: 2px; left: 2px; width: calc(1.15rem - 4px); height: calc(1.15rem - 4px); border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.2); transform: translateX(0.85rem); }
@@ -392,14 +397,14 @@ const scan = [
   .charter__title { font-weight: 500; font-size: 0.925rem; padding-bottom: 0.65rem; margin-bottom: 0.35rem; border-bottom: 1px solid var(--line); }
   .charter { list-style: none; margin: 0; padding: 0; font-size: 0.9rem; color: var(--ink-2); }
   .charter li { display: flex; gap: 0.6rem; align-items: center; padding-block: 0.4rem; }
-  .box { flex: none; width: 1.05rem; height: 1.05rem; border-radius: 4px; background: var(--ink); color: #fff; display: grid; place-items: center; }
+  .box { flex: none; width: 1.05rem; height: 1.05rem; border-radius: 4px; background: var(--accent); color: #fff; display: grid; place-items: center; }
   .box :global(svg) { width: 10px; height: 10px; }
 
   /* ---------- Steps, promises ---------- */
   .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
   .steps li { padding: 1.75rem var(--pad) 2.25rem; display: flex; flex-direction: column; gap: 0.5rem; }
   .steps li + li { border-left: 1px solid var(--line); }
-  .steps__n { color: var(--ink-3); margin-bottom: 0.75rem; }
+  .steps__n { color: var(--accent); margin-bottom: 0.75rem; }
   .steps h3 { font-size: var(--step-1); letter-spacing: -0.015em; }
   .steps p { color: var(--ink-2); font-size: 0.95rem; }
   .steps__price { margin-top: auto !important; padding-top: 1.25rem; color: var(--ink) !important; font-weight: 500; }
@@ -425,6 +430,7 @@ const scan = [
   .cv strong { color: var(--ink); font-weight: 500; }
 
   /* ---------- Contact ---------- */
+  #contact { background: var(--mint-soft); }
   .contact { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2.5rem clamp(2rem, 6vw, 5rem); padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem); }
   .contact h2 { font-size: var(--step-3); letter-spacing: -0.035em; max-width: 14ch; }
   .contact__p { margin-top: 0.9rem; font-size: var(--step-1); max-width: 28rem; }

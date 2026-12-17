@@ -1,6 +1,6 @@
 # Design
 
-Reference (pinned by Xavier): the calm, technical product look of laravel.com/cloud. Near-white page framed by hairlines, one clean sans, black buttons, and small animated "product demos" that show the work instead of illustrations.
+Reference (pinned by Xavier): the calm, technical product look of laravel.com/cloud. Near-white page framed by hairlines, one clean sans, dark green buttons, and small animated "product demos" that show the work instead of illustrations.
 
 ## Color (tokens in `src/styles/global.css`)
 
@@ -12,8 +12,11 @@ Reference (pinned by Xavier): the calm, technical product look of laravel.com/cl
 | `--accent` (+ `-soft`) | `#0e7352` | "OK" states, toggles, success |
 | `--warn` / `--danger` (+ `-soft`) | `#8f5200` / `#b42318` | "À mettre à jour", "À corriger" |
 | `--focus` | `#2f6fdb` | Focus rings |
+| `--forest` / `--forest-2` | `#123c2e` / `#1b5341` | Primary buttons (and hover), logo mark |
+| `--mint` / `--mint-soft` | `#c3ead3` / `#eef8f2` | Diagnostic backdrop, contact section, text selection |
+| `--lilac` / `--sun` (+ `-ink`) | `#e6dffb` / `#faecb4` | Avatars and category labels inside demos only |
 
-Strategy: restrained. Color only carries status.
+Strategy: restrained. Near-white page with small green touches; red and orange only carry status. The green brush (`public/img/brush.svg`) marks the two hero words and "gratuit", nothing else.
 
 ## Type
 
