@@ -1,5 +1,6 @@
 ---
 title: "SPF, DKIM, DMARC : empêchez qu'on écrive au nom de votre association"
+seoTitle: "SPF, DKIM, DMARC : le guide pour les associations"
 description: "Sans trois petits réglages, n'importe qui peut envoyer un e-mail avec votre adresse. Ce qu'ils font, comment les vérifier et les installer."
 topic: Sécurité
 date: 2026-12-17

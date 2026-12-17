@@ -1,5 +1,6 @@
 ---
 title: "L'IA est-elle compatible avec les valeurs de votre association ?"
+seoTitle: "IA et valeurs associatives : est-ce compatible ?"
 description: "Éthique, environnement, données personnelles : les réserves sont légitimes. Des repères concrets pour décider ensemble, y compris de dire non."
 topic: IA
 date: 2026-12-17

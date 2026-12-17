@@ -12,6 +12,33 @@ const reads = featured.map((id) => {
 });
 
 const hasPortrait = true;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': 'https://xavrsl.com/#site', url: 'https://xavrsl.com/', name: 'Xavier Roussel', inLanguage: 'fr' },
+    {
+      '@type': 'Person',
+      '@id': 'https://xavrsl.com/#xavier',
+      name: 'Xavier Roussel',
+      url: 'https://xavrsl.com/',
+      image: 'https://xavrsl.com/portrait.jpg',
+      jobTitle: 'Ingénieur indépendant, sécurité numérique et IA pour les associations',
+      sameAs: ['https://www.linkedin.com/in/xavrsl'],
+    },
+    {
+      '@type': 'ProfessionalService',
+      '@id': 'https://xavrsl.com/#service',
+      name: 'Xavier Roussel, sécurité numérique et IA pour les associations',
+      url: 'https://xavrsl.com/',
+      image: 'https://xavrsl.com/img/partage.jpg',
+      email: 'contact@xavrsl.com',
+      founder: { '@id': 'https://xavrsl.com/#xavier' },
+      address: { '@type': 'PostalAddress', addressLocality: 'Asnières-sur-Seine', addressCountry: 'FR' },
+      areaServed: { '@type': 'Country', name: 'France' },
+      knowsAbout: ['SPF, DKIM et DMARC', 'Sécurité des sites web', 'RGPD', 'Intelligence artificielle pour les associations'],
+    },
+  ],
+};
 const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const check = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -26,8 +53,9 @@ const scan = [
 ];
 ---
 <Base
-  title="Xavier Roussel · Sécurité numérique et IA pour les associations"
+  title="Sécurité numérique et IA pour associations · Xavier Roussel"
   description="Je sécurise le site web et les e-mails des associations et fondations, et je les aide à utiliser l'IA de façon utile et sûre. Premier échange gratuit."
+  jsonLd={jsonLd}
 >
   <!-- Hero -->
   <section class="hero pad" aria-labelledby="hero-title">

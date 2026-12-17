@@ -11,8 +11,25 @@ export async function getStaticPaths() {
 interface Props { post: Post; others: Post[] }
 const { post, others } = Astro.props;
 const { Content } = await render(post);
+
+// Search engines cut titles around 60 characters: add the name only when it fits
+const base = post.data.seoTitle ?? post.data.title;
+const title = base.length <= 43 ? `${base} · Xavier Roussel` : base;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.date.toISOString().slice(0, 10),
+  inLanguage: 'fr',
+  url,
+  mainEntityOfPage: url,
+  image: new URL('/img/partage.jpg', Astro.site).href,
+  author: { '@type': 'Person', '@id': 'https://xavrsl.com/#xavier', name: 'Xavier Roussel', url: 'https://xavrsl.com/' },
+};
 ---
-<Base title={`${post.data.title} · Xavier Roussel`} description={post.data.description}>
+<Base title={title} description={post.data.description} published={post.data.date} jsonLd={jsonLd}>
   <article class="article pad">
     <a class="back" href="/blog/">Tous les articles</a>
     <header>

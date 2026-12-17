@@ -1,5 +1,6 @@
 ---
 title: "Outils gratuits ou à prix réduit : ce que votre association peut demander"
+seoTitle: "Logiciels gratuits ou à prix réduit pour les associations"
 description: "Google, Microsoft, ChatGPT, Claude, Brevo : beaucoup d'éditeurs ont une offre pour les associations, mais il faut la demander."
 topic: Outils
 date: 2026-12-17

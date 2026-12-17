@@ -1,5 +1,6 @@
 ---
 title: "Un gestionnaire de mots de passe pour toute l'équipe"
+seoTitle: "Gestionnaire de mots de passe pour une association"
 description: "Un seul mot de passe à retenir, des accès partagés sans e-mail ni post-it, et la double authentification plus simple. Comment s'y mettre."
 topic: Sécurité
 date: 2026-12-17

@@ -10,6 +10,7 @@ Live site: [xavrsl.com](https://xavrsl.com)
 - Animated product-style demos in pure CSS, played once when they scroll into view.
 - Blog (`/blog/`): short articles in French on security, AI and tools.
 - Contact form handled by Netlify Forms, with a honeypot field against spam.
+- SEO: sitemap, `robots.txt`, share image (`public/img/partage.jpg`) and schema.org data.
 - Legal notice page (`/mentions-legales/`) and a thank-you page (`/merci/`).
 
 ## Privacy and security
@@ -55,6 +56,7 @@ Add `src/content/blog/<slug>.md`. The file name becomes the URL.
 ---
 title: "..."
 description: "..."
+seoTitle: "..."   # optional: for search results, 60 characters max
 topic: Sécurité   # or IA, Outils
 date: 2026-12-17
 draft: true       # optional: visible in dev, not published

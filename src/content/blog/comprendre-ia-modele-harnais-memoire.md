@@ -1,5 +1,6 @@
 ---
 title: "Comment marche l'IA : le cerveau, le corps et le carnet"
+seoTitle: "Comment marche l'IA : guide simple pour les associations"
 description: "Modèle, outils, contexte, mémoire : quatre idées simples pour comprendre les assistants IA et mieux les utiliser dans votre association."
 topic: IA
 date: 2026-12-17

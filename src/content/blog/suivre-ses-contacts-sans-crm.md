@@ -1,5 +1,6 @@
 ---
 title: "Suivre ses contacts sans logiciel compliqué"
+seoTitle: "Gérer les contacts d'une association sans CRM"
 description: "Partenaires, bénévoles, donateurs : un seul tableur partagé, bien construit, suffit souvent. Comment l'organiser, et quand passer à un vrai outil."
 topic: Outils
 date: 2026-12-17
