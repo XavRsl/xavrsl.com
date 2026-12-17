@@ -3,7 +3,7 @@ title: "Verrouillez votre ordinateur, même pour un café"
 description: "Une attaque n'est pas toujours compliquée. Dans un bureau partagé, un ordinateur ouvert ou volé suffit. Cinq réglages à faire aujourd'hui."
 topic: Sécurité
 date: 2026-12-17
-order: 1
+order: 4
 ---
 
 Vous travaillez dans un espace partagé. Vous allez chercher un café et votre ordinateur reste ouvert sur la table. Pendant trois minutes, la personne qui passe a accès à vos e-mails, à vos fichiers et à tous les sites où vous êtes connecté.

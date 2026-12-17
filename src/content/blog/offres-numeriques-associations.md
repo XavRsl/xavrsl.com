@@ -3,7 +3,7 @@ title: "Outils gratuits ou à prix réduit : ce que votre association peut dema
 description: "Google, Microsoft, ChatGPT, Claude, Brevo : beaucoup d'éditeurs ont une offre pour les associations, mais il faut la demander."
 topic: Outils
 date: 2026-12-17
-order: 2
+order: 5
 ---
 
 Beaucoup d'associations paient le plein tarif sans savoir qu'une offre existe. Ces réductions ne sont presque jamais automatiques : il faut faire une demande et prouver son statut.

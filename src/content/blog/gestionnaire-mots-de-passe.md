@@ -3,7 +3,7 @@ title: "Un gestionnaire de mots de passe pour toute l'équipe"
 description: "Un seul mot de passe à retenir, des accès partagés sans e-mail ni post-it, et la double authentification plus simple. Comment s'y mettre."
 topic: Sécurité
 date: 2026-12-17
-order: 5
+order: 8
 ---
 
 Dans beaucoup d'associations, les mots de passe sont dans un tableur partagé, dans un vieil e-mail ou dans la tête d'une seule personne. Et souvent, c'est le même partout, avec l'année à la fin.

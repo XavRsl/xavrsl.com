@@ -3,7 +3,7 @@ title: "Wi-Fi partagé : avez-vous besoin d'un VPN ?"
 description: "Dans un coworking, tout le monde a le même mot de passe Wi-Fi. Ce que cela change vraiment, ce qu'un VPN protège, et ce qu'il ne protège pas."
 topic: Sécurité
 date: 2026-12-17
-order: 3
+order: 6
 ---
 
 Le mot de passe du Wi-Fi est affiché au mur du coworking. Il bloque les passants, mais pas les autres personnes présentes dans la salle.

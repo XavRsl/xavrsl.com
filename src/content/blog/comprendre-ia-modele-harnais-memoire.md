@@ -3,7 +3,7 @@ title: "Comment marche l'IA : le cerveau, le corps et le carnet"
 description: "Modèle, outils, contexte, mémoire : quatre idées simples pour comprendre les assistants IA et mieux les utiliser dans votre association."
 topic: IA
 date: 2026-12-17
-order: 4
+order: 7
 ---
 
 ChatGPT, Claude, Gemini, Copilot : les noms changent, mais le principe est le même. Pas besoin de mathématiques pour le comprendre. Imaginez une personne très cultivée qui vient d'arriver dans votre équipe.
