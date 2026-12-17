@@ -27,7 +27,7 @@ A senior engineer (former sysadmin in charge of web hosting and email, former he
 
 ## Operating Context
 
-Offer in three steps:
+Offer, plus a fixed-price AI workshop (see Capabilities), in three steps:
 1. Diagnostic gratuit (30 min): passive checks of the domain (SPF, DKIM, DMARC, HTTPS, CMS and versions, public listings) plus a short interview.
 2. Audit et corrections: one-page report (red/orange/green, three priorities) and fixes. From 300 € (shown as "à partir de").
 3. Suivi mensuel: updates, monitoring, onboarding/offboarding of volunteers' accounts. From 50 €/month.
@@ -39,7 +39,7 @@ Always works with written authorization; never tests beyond public information w
 - Language: French.
 - Contact: contact@xavrsl.com (forwarded via ImprovMX). Netlify Forms available.
 - Legal notice page: `/mentions-legales/` (`src/pages/mentions-legales.astro`), with SIREN 521 342 246. Legal status still to confirm: do not state one until then.
-- Prices are starting points, still being tested. AI offer has no price yet: "sur devis" until decided.
+- Prices are starting points, still being tested. AI workshop (2 hours, up to 10 people, usage charter included): 400 €, fixed price, to be tested. Automation projects: "sur devis".
 - Must look professional (user feedback: the "carnet de santé" sketch felt too limited and not pro enough).
 
 ## Brand Commitments
@@ -51,6 +51,7 @@ Always works with written authorization; never tests beyond public information w
 
 - Anonymous scan of 52 non-profit domains (December 2026): 44 of 52 (85 %) do not enforce DMARC, so anyone can send email in their name; 6 have no SPF; 1 shows a browser security warning; several run end-of-life PHP or WordPress plugins. Never name the organizations.
 - Background (from CV): Senior Full Stack Developer at Stuart (2022 to 2026); Founding Engineer, PubPeer Foundation (2017 to now, sole technical owner); Head of Information Systems Engineering, Université Paris Cité (2019 to 2022, team of 10); Systems Administrator, Université de Versailles (2010 to 2017: web hosting, virtualization, backups, email services).
+- Sector figures: Solidatech / Recherches & Solidarités, "La place du numérique dans le projet associatif en 2025" (spring 2025 survey). Always cite the source and the year.
 - No testimonials, client logos or case studies yet. Do not invent any.
 
 ## Product Principles

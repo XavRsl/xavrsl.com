@@ -189,6 +189,18 @@ const scan = [
         </div>
       </article>
     </div>
+    <div class="resp band">
+      <header class="resp__head pad">
+        <h3>Une IA compatible avec vos valeurs</h3>
+        <p class="lead">Éthique, environnement, données : vos réserves sont légitimes. Voici comment j'en tiens compte. <a href="/blog/ia-et-valeurs-associatives/">Lire l'article</a></p>
+      </header>
+      <ul class="promises">
+        <li class="lead"><strong>L'humain décide.</strong> L'IA prépare, une personne relit et valide. Elle ne choisit ni un bénéficiaire, ni un candidat.</li>
+        <li class="lead"><strong>Pas d'IA par réflexe.</strong> Si un modèle de document ou un tableur suffit, je vous le dis. C'est plus simple et plus sobre.</li>
+        <li class="lead"><strong>Des données protégées.</strong> On décide d'abord ce qui ne doit jamais entrer dans l'outil, puis on vérifie le contrat et les réglages.</li>
+        <li class="lead"><strong>Une équipe autonome.</strong> Chacun comprend ce que l'outil sait faire, ses limites, et quand ne pas l'utiliser.</li>
+      </ul>
+    </div>
   </section>
 
   <!-- Démarche -->
@@ -200,7 +212,7 @@ const scan = [
     <ol class="steps">
       <li><span class="mono steps__n">01</span><h3>Premier échange</h3><p>Trente minutes pour comprendre vos outils, votre équipe et vos priorités.</p><p class="steps__price"><span class="mark">Gratuit</span></p></li>
       <li><span class="mono steps__n">02</span><h3>Diagnostic et corrections</h3><p>Un rapport d'une page, trois priorités, puis je corrige avec vous ou votre prestataire.</p><p class="steps__price">À partir de <span class="num">300&nbsp;€</span></p></li>
-      <li><span class="mono steps__n">03</span><h3>Projets IA</h3><p>Atelier découverte, charte d'usage, automatisations sur mesure.</p><p class="steps__price">Sur devis</p></li>
+      <li><span class="mono steps__n">03</span><h3>Atelier IA</h3><p>Deux heures avec votre équipe, jusqu'à 10 personnes : outils, cas concrets, règles. Vous repartez avec une charte d'usage. Automatisations ensuite, sur devis.</p><p class="steps__price"><span class="num">400&nbsp;€</span></p></li>
       <li><span class="mono steps__n">04</span><h3>Suivi</h3><p>Mises à jour, surveillance, arrivées et départs dans l'équipe. Un seul interlocuteur.</p><p class="steps__price">À partir de <span class="num">50&nbsp;€</span>/mois</p></li>
     </ol>
   </section>
@@ -413,6 +425,10 @@ const scan = [
   .promises li { padding: 1.75rem var(--pad); }
   .promises li:nth-child(odd) { border-right: 1px solid var(--line); }
   .promises li:nth-child(n+3) { border-top: 1px solid var(--line); }
+
+  .resp__head { padding-block: clamp(2rem, 1.5rem + 2vw, 3rem); max-width: 48rem; }
+  .resp__head h3 { font-size: var(--step-2); letter-spacing: -0.025em; }
+  .resp__head .lead { margin-top: 0.75rem; }
 
   /* ---------- About ---------- */
   .about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2.5rem clamp(2rem, 6vw, 5rem); padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem); }
