@@ -58,7 +58,7 @@ Pourquoi ? Parce que les coffres volés sont chiffrés. Un mot de passe princip
 
 ## Lequel choisir ?
 
-Prix vérifiés le **17 décembre 2026**, en paiement annuel.
+Prix vérifiés le **17 décembre 2026**, en paiement annuel. Je ne touche aucune commission sur ces liens.
 
 | Outil | Pour qui |
 |---|---|

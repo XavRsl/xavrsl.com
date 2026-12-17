@@ -8,7 +8,7 @@ order: 2
 
 Beaucoup d'associations paient le plein tarif sans savoir qu'une offre existe. Ces réductions ne sont presque jamais automatiques : il faut faire une demande et prouver son statut.
 
-J'ai vérifié les offres ci-dessous le **17 décembre 2026**. Les prix en dollars sont ceux affichés par les éditeurs, et ils changent souvent : vérifiez la page officielle avant de vous engager.
+J'ai vérifié les offres ci-dessous le **17 décembre 2026**. Les prix en dollars sont ceux affichés par les éditeurs, et ils changent souvent : vérifiez la page officielle avant de vous engager. Je ne touche aucune commission sur ces liens.
 
 ## E-mails, documents et agenda
 
