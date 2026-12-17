@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts, topicBadge, formatDate, readingTime } from '../../lib/blog';
+
+const posts = await getPosts();
+---
+<Base
+  title="Blog · Xavier Roussel"
+  description="Des articles courts pour les associations et fondations : sécurité, intelligence artificielle et bons plans numériques, sans jargon."
+>
+  <header class="head pad">
+    <h1>Blog</h1>
+    <p class="lead"><strong>Des bonnes pratiques, en quelques minutes.</strong> Sécurité, IA et outils numériques, expliqués simplement pour les associations et fondations.</p>
+  </header>
+  <ul class="posts">
+    {posts.map((post) => (
+      <li class="post pad">
+        <div class="post__meta">
+          <span class={`badge ${topicBadge[post.data.topic]}`}>{post.data.topic}</span>
+          <span class="num">{readingTime(post)} min de lecture</span>
+        </div>
+        <div>
+          <h2><a href={`/blog/${post.id}/`}>{post.data.title}</a></h2>
+          <p>{post.data.description}</p>
+          <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
+        </div>
+      </li>
+    ))}
+  </ul>
+</Base>
+
+<style>
+  .head { padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem) clamp(2rem, 1.5rem + 2vw, 3rem); }
+  .head h1 { font-size: var(--step-3); letter-spacing: -0.035em; }
+  .head .lead { margin-top: 0.9rem; font-size: var(--step-1); max-width: 43rem; }
+
+  .posts { list-style: none; margin: 0; padding: 0; }
+  .post { position: relative; display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0.75rem 2rem; padding-block: 2rem; border-top: 1px solid var(--line); transition: background-color .2s var(--ease); }
+  .post:hover { background: var(--mint-soft); }
+  .post__meta { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; padding-top: 0.25rem; font-size: var(--step--1); color: var(--ink-3); }
+  .post h2 { font-size: var(--step-2); line-height: 1.2; max-width: 30ch; }
+  .post h2 a { text-decoration: none; }
+  /* The whole row is clickable, with one link for screen readers */
+  .post h2 a::after { content: ''; position: absolute; inset: 0; }
+  .post h2 a:focus-visible { outline: none; }
+  .post:has(a:focus-visible) { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .post p { margin-top: 0.6rem; color: var(--ink-2); max-width: 62ch; }
+  .post time { display: block; margin-top: 0.75rem; font-size: var(--step--1); color: var(--ink-3); }
+
+  @media (max-width: 640px) {
+    .post { grid-template-columns: minmax(0, 1fr); }
+    .post__meta { flex-direction: row; align-items: center; }
+  }
+</style>

@@ -1,0 +1,98 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getPosts, topicBadge, formatDate, readingTime, type Post } from '../../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, others: posts.filter((p) => p.id !== post.id) } }));
+}
+
+interface Props { post: Post; others: Post[] }
+const { post, others } = Astro.props;
+const { Content } = await render(post);
+---
+<Base title={`${post.data.title} · Xavier Roussel`} description={post.data.description}>
+  <article class="article pad">
+    <a class="back" href="/blog/">Tous les articles</a>
+    <header>
+      <h1>{post.data.title}</h1>
+      <p class="intro">{post.data.description}</p>
+      <p class="meta">
+        <span class={`badge ${topicBadge[post.data.topic]}`}>{post.data.topic}</span>
+        <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
+        <span class="num">{readingTime(post)} min de lecture</span>
+      </p>
+    </header>
+    <div class="prose"><Content /></div>
+  </article>
+
+  <aside class="cta band pad" aria-labelledby="cta-title">
+    <h2 id="cta-title">Une question sur votre association ?</h2>
+    <p class="lead">Un premier échange de trente minutes, gratuit, pour faire le point sur vos outils.</p>
+    <a class="btn" href="/#contact">Prendre un premier rendez-vous</a>
+  </aside>
+
+  {others.length > 0 && (
+    <nav class="more band pad" aria-labelledby="more-title">
+      <h2 id="more-title">À lire aussi</h2>
+      <ul>{others.map((p) => <li><a href={`/blog/${p.id}/`}>{p.data.title}</a><span class={`badge ${topicBadge[p.data.topic]}`}>{p.data.topic}</span></li>)}</ul>
+    </nav>
+  )}
+</Base>
+
+<style>
+  .article { padding-block: clamp(2rem, 1.5rem + 3vw, 4rem) clamp(3rem, 2rem + 4vw, 5rem); }
+  .article > * { max-width: 44rem; margin-inline: auto; }
+  .back { display: block; font-size: var(--step--1); color: var(--ink-2); margin-bottom: 2rem; }
+  .article h1 { font-size: var(--step-3); letter-spacing: -0.035em; }
+  .intro { margin-top: 1rem; font-size: var(--step-1); color: var(--ink-2); }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: 1.25rem; font-size: var(--step--1); color: var(--ink-3); }
+
+  .prose { margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--line); font-size: 1.0625rem; line-height: 1.7; }
+  .prose :global(h2) { font-size: var(--step-2); margin: 3rem 0 1rem; }
+  .prose :global(h3) { font-size: var(--step-1); letter-spacing: -0.015em; margin: 2rem 0 0.5rem; }
+  .prose :global(p), .prose :global(ul), .prose :global(ol) { margin: 0 0 1.1rem; }
+  .prose :global(ul), .prose :global(ol) { padding-left: 1.3rem; }
+  .prose :global(li) { margin-bottom: 0.5rem; padding-left: 0.2rem; }
+  .prose :global(li::marker) { color: var(--accent); }
+  .prose :global(strong) { font-weight: 600; }
+  .prose :global(a) { text-decoration-color: var(--accent); }
+  .prose :global(kbd) { font: 500 0.85em/1 var(--mono); padding: 0.2em 0.45em; border: 1px solid var(--line-2); border-radius: 4px; background: var(--surface); white-space: nowrap; }
+
+  .prose :global(code) { font: 0.88em/1.4 var(--mono); padding: 0.1em 0.35em; background: var(--sunk); border: 1px solid var(--line); border-radius: 4px; overflow-wrap: anywhere; }
+
+  /* Markdown blockquote = the "À retenir" box */
+  .prose :global(blockquote) { margin: 2rem 0; padding: 1.25rem 1.4rem; background: var(--mint-soft); border: 1px solid var(--mint); border-radius: 10px; }
+  .prose :global(blockquote > :last-child) { margin-bottom: 0; }
+
+  .prose :global(table) { width: 100%; margin: 0 0 1.5rem; border-collapse: collapse; font-size: 0.95rem; line-height: 1.5; }
+  .prose :global(th) { text-align: left; font-weight: 500; font-size: var(--step--1); color: var(--ink-3); padding: 0 1rem 0.6rem 0; border-bottom: 1px solid var(--line-2); }
+  .prose :global(td) { vertical-align: top; padding: 0.85rem 1rem 0.85rem 0; border-bottom: 1px solid var(--line); }
+  .prose :global(td:first-child) { font-weight: 500; width: 34%; }
+
+  .prose :global(.schema) { margin: 2rem 0; padding: 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+  .prose :global(.schema ul) { list-style: none; margin: 0.9rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+  .prose :global(.schema li) { margin: 0; padding: 0.9rem; border-radius: 8px; font-size: 0.9rem; line-height: 1.45; }
+  .prose :global(.schema li:nth-child(1)) { background: var(--lilac); }
+  .prose :global(.schema li:nth-child(2)) { background: var(--mint); }
+  .prose :global(.schema li:nth-child(3)) { background: var(--sun); }
+  .prose :global(.schema b) { display: block; font-size: 1rem; font-weight: 600; }
+  .prose :global(.schema figcaption) { font-size: 0.95rem; color: var(--ink-2); }
+
+  .cta { background: var(--mint-soft); padding-block: clamp(2.5rem, 2rem + 2vw, 4rem); }
+  .cta h2, .more h2 { font-size: var(--step-2); }
+  .cta .lead { margin: 0.75rem 0 1.5rem; }
+  .more { padding-block: clamp(2.5rem, 2rem + 2vw, 4rem); }
+  .more ul { list-style: none; margin: 1.25rem 0 0; padding: 0; }
+  .more li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.9rem; border-top: 1px solid var(--line); }
+  .more a { font-weight: 500; }
+
+  @media (max-width: 640px) {
+    .prose :global(.schema ul) { grid-template-columns: minmax(0, 1fr); }
+    .prose :global(thead) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .prose :global(tr), .prose :global(td) { display: block; }
+    .prose :global(tr) { padding-block: 0.85rem; border-bottom: 1px solid var(--line); }
+    .prose :global(td), .prose :global(td:first-child) { width: auto; padding: 0.1rem 0; border: 0; }
+  }
+</style>
