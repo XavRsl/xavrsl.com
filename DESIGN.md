@@ -16,7 +16,7 @@ Reference (pinned by Xavier): the calm, technical product look of laravel.com/cl
 | `--mint` / `--mint-soft` | `#c3ead3` / `#eef8f2` | Diagnostic backdrop, contact section, text selection |
 | `--lilac` / `--sun` (+ `-ink`) | `#e6dffb` / `#faecb4` | Avatars and category labels inside demos only |
 
-Strategy: restrained. Near-white page with small green touches; red and orange only carry status. The green brush (`public/img/brush.svg`) marks the two hero words and "gratuit", nothing else.
+Strategy: restrained. Near-white page with small green touches; red and orange only carry status. The two hero words are set in bold dark green (no brush). The green brush (`public/img/brush.svg`) marks only "gratuit".
 
 ## Type
 

@@ -59,12 +59,16 @@ const scan = [
 >
   <!-- Hero -->
   <section class="hero pad" aria-labelledby="hero-title">
-    <h1 id="hero-title">Un numérique <span class="hl">sûr</span> et <span class="hl hl--2">utile</span><br class="br" /> pour votre association.</h1>
-    <p class="hero__sub">Je sécurise votre site et vos e-mails, puis j'aide votre équipe à gagner du temps avec l'IA. Simplement, sans jargon, avec quelqu'un qui reste responsable du résultat.</p>
+    <h1 id="hero-title">Un numérique <em>sûr</em> et <em>utile</em><br class="br" /> pour votre association.</h1>
+    <p class="hero__sub">Pour les associations et fondations qui n'ont personne pour s'occuper du numérique. Je sécurise votre site et vos e-mails, puis j'aide votre équipe à gagner du temps avec l'IA. Simplement, sans jargon, avec quelqu'un qui reste responsable du résultat.</p>
     <div class="hero__actions">
       <a class="btn" href="#contact">Prendre un premier rendez-vous <Fragment set:html={arrow} /></a>
       <a class="btn btn--ghost" href="#demarche">Voir la démarche</a>
     </div>
+    <p class="hero__me">
+      {hasPortrait && <img class="hero__photo" src="/portrait.jpg" alt="" width="720" height="900" decoding="async" />}
+      <span><strong>Xavier Roussel, ingénieur indépendant.</strong> Depuis plus de quinze ans, je fais tourner des services dont d'autres dépendent : universités, plateforme scientifique, entreprise. <a href="#a-propos">Mon parcours</a></span>
+    </p>
   </section>
 
   <div class="stage band" aria-labelledby="demo-title">
@@ -348,21 +352,15 @@ const scan = [
   /* ---------- Layout ---------- */
   .hero { padding-block: clamp(4.5rem, 3rem + 7vw, 9rem) clamp(3rem, 2rem + 4vw, 5rem); }
   .hero h1 { font-size: var(--step-4); letter-spacing: -0.04em; line-height: 1.05; max-width: 18ch; }
-  .hl { position: relative; isolation: isolate; white-space: nowrap; }
-  .hl::before {
-    content: ''; position: absolute; z-index: -1;
-    left: -0.1em; right: -0.12em; top: 0.34em; bottom: 0;
-    background: url('/img/brush.svg') center / 100% 100% no-repeat;
-    transform: rotate(-1.2deg);
-  }
-  .hl--2::before { left: -0.08em; right: -0.1em; transform: rotate(0.8deg) scaleY(0.94); }
-  :global(html.js) .hl::before { clip-path: inset(0 100% 0 0); animation: brush 0.7s cubic-bezier(.3,.7,.2,1) 0.35s forwards; }
-  :global(html.js) .hl--2::before { animation-delay: 0.85s; }
-  @keyframes brush { to { clip-path: inset(0 0 0 0); } }
-  /* Still version of the hero brush, for the word that matters in running text */
+  .hero h1 em { font-style: normal; font-weight: 600; color: var(--forest-2); }
+  /* Green brush, for the word that matters in running text */
   .mark { margin-inline: -0.25em; padding: 0.1em 0.25em; background: url('/img/brush.svg') center / 100% 100% no-repeat; }
   .hero__sub { margin-top: 1.5rem; font-size: var(--step-1); color: var(--ink-2); max-width: 40rem; }
   .hero__actions { margin-top: 2.25rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .hero__me { margin-top: 3rem; padding-top: 1.75rem; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 1rem; max-width: 40rem; color: var(--ink-2); }
+  .hero__me strong { color: var(--ink); font-weight: 500; }
+  .hero__me a { white-space: nowrap; }
+  .hero__photo { flex: none; width: 4rem; height: 4rem; object-fit: cover; object-position: top; border-radius: 50%; border: 1px solid var(--line); }
 
   .stage { padding: clamp(1rem, 0.5rem + 2vw, 2rem); background: linear-gradient(var(--mint), var(--mint-soft)); }
 
@@ -613,6 +611,8 @@ const scan = [
     .br { display: none; }
   }
   @media (max-width: 640px) {
+    .hero__me { align-items: flex-start; }
+    .hero__photo { width: 3.25rem; height: 3.25rem; }
     .scan__row { grid-template-columns: minmax(0, 1fr) auto; gap: 0.15rem 0.75rem; }
     .scan__t { display: none; }
     .scan__v { grid-column: 1; grid-row: 2; font-size: 0.85rem; white-space: normal; }
