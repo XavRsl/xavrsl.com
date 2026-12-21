@@ -100,8 +100,11 @@ const scan = [
   </div>
 
   <div class="finding band pad">
-    <p><span class="num">44</span> associations sur <span class="num">52</span> que j'ai analysées pourraient être usurpées par e&#8209;mail.</p>
-    <p class="mono">Domaines d'associations et de fondations · décembre 2026 · données anonymisées</p>
+    <div>
+      <p class="finding__stat"><span class="num">44</span> associations sur <span class="num">52</span> que j'ai analysées pourraient être usurpées par e&#8209;mail.</p>
+      <p class="mono">Domaines d'associations et de fondations · décembre 2026 · données anonymisées</p>
+    </div>
+    <a class="btn" href="/diagnostic-flash/">Testez votre domaine <Fragment set:html={arrow} /></a>
   </div>
 
   <!-- Sécurité -->
@@ -364,10 +367,10 @@ const scan = [
 
   .stage { padding: clamp(1rem, 0.5rem + 2vw, 2rem); background: linear-gradient(var(--mint), var(--mint-soft)); }
 
-  .finding { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.75rem 2rem; padding-block: 1.75rem; }
-  .finding p:first-child { font-size: var(--step-1); font-weight: 500; letter-spacing: -0.01em; }
+  .finding { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-block: 1.75rem; }
+  .finding__stat { font-size: var(--step-1); font-weight: 500; letter-spacing: -0.01em; }
   .finding .num { color: var(--danger); }
-  .finding .mono { color: var(--ink-3); }
+  .finding .mono { margin-top: 0.35rem; color: var(--ink-3); }
 
   .sec__head { padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem) clamp(2rem, 1.5rem + 2vw, 3rem); max-width: 48rem; }
   .sec__head h2 { font-size: var(--step-3); letter-spacing: -0.035em; }
@@ -384,11 +387,6 @@ const scan = [
 
   /* ---------- Hero scan demo ---------- */
   .scan { max-width: 60rem; margin-inline: auto; }
-  .win { display: flex; align-items: center; gap: 0.9rem; padding: 0.7rem 1rem; border-bottom: 1px solid var(--line); background: var(--surface); }
-  .win__dots { display: flex; gap: 6px; }
-  .win__dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-2); }
-  .win__title { color: var(--ink-2); }
-  .win__tag { margin-left: auto; }
   .scan__rows { list-style: none; margin: 0; padding: 0.5rem 0; }
   .scan__row { display: grid; grid-template-columns: 3.25rem 9.5rem minmax(0, 1fr) auto; align-items: center; gap: 1rem; padding: 0.6rem 1rem; font-size: 0.925rem; }
   .scan__row + .scan__row { border-top: 1px solid var(--line); }
@@ -523,23 +521,12 @@ const scan = [
   .contact__p { margin-top: 0.9rem; font-size: var(--step-1); max-width: 28rem; }
   .contact__mail { margin-top: 1.25rem; color: var(--ink-2); }
   .contact__mail a { color: var(--ink); font-weight: 500; }
-  .form { padding: 1.5rem; display: grid; gap: 1.1rem; }
-  .form__two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
-  .field { display: grid; gap: 0.4rem; margin: 0; padding: 0; border: 0; min-width: 0; }
-  .field label, .field legend { font-size: var(--step--1); font-weight: 500; padding: 0; }
-  .field input, .field textarea { font: inherit; font-size: 0.95rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line-2); border-radius: 6px; padding: 0.6rem 0.75rem; width: 100%; transition: border-color .15s, box-shadow .15s; }
-  .field input:hover, .field textarea:hover { border-color: #b9b9c2; }
-  .field input:focus-visible, .field textarea:focus-visible { outline: none; border-color: var(--focus); box-shadow: 0 0 0 3px rgba(47, 111, 219, .18); }
-  .field input:user-invalid, .field textarea:user-invalid { border-color: var(--danger); }
-  .field textarea { resize: vertical; min-height: 7rem; }
   .seg { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.25rem; margin-top: 0.4rem; background: var(--sunk); border: 1px solid var(--line); border-radius: 8px; justify-self: start; }
   .seg label { position: relative; cursor: pointer; }
   .seg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
   .seg span { display: block; padding: 0.4rem 0.85rem; border-radius: 6px; font-size: 0.875rem; color: var(--ink-2); transition: background-color .15s, color .15s, box-shadow .15s; }
   .seg input:checked + span { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(22,22,26,.08), 0 0 0 1px var(--line); }
   .seg input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 1px; }
-  .form__end { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 0.25rem; }
-  .form__legal { font-size: var(--step--1); color: var(--ink-3); }
 
   /* ---------- Motion: demos play once when visible (see /js/demos.js) ---------- */
   :global(html.js) .demo .anim { animation: rise .6s var(--ease) both paused; }
@@ -617,11 +604,9 @@ const scan = [
     .scan__t { display: none; }
     .scan__v { grid-column: 1; grid-row: 2; font-size: 0.85rem; white-space: normal; }
     .swap { grid-row: 1 / span 2; grid-column: 2; }
-    .win__tag { display: none; }
     .flow { grid-template-columns: 1fr; gap: 0; }
     .link { width: 1px; height: 1.25rem; justify-self: center; }
     .link i { display: none; }
-    .form__two { grid-template-columns: 1fr; }
     .scan__foot { grid-template-columns: 1fr; }
   }
   @media (max-width: 520px) {

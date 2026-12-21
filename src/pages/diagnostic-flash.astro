@@ -1,0 +1,227 @@
+---
+// Diagnostic flash: the only page rendered on demand (Netlify function).
+// GET shows the form, POST runs the checks and shows the result. Nothing is stored.
+export const prerender = false;
+
+import Base from '../layouts/Base.astro';
+import { normalizeDomain } from '../lib/diagnostic/net.ts';
+import { runDiagnostic, statusLabel, type Check, type Report } from '../lib/diagnostic/checks.ts';
+import { allowRun } from '../lib/diagnostic/limit.ts';
+
+// netlify.toml headers only cover static files: keep these in sync with it
+// (CSP skipped in dev: it would block the inline styles Vite uses there)
+const h = Astro.response.headers;
+if (import.meta.env.PROD) h.set('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests");
+h.set('Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload');
+h.set('X-Content-Type-Options', 'nosniff');
+h.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+h.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), interest-cohort=()');
+h.set('Cross-Origin-Opener-Policy', 'same-origin');
+h.set('Cache-Control', 'no-store');
+
+let input = '';
+let error = '';
+let report: Report | undefined;
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  input = String(form.get('domaine') ?? '').slice(0, 300);
+  const domain = normalizeDomain(input);
+  let address = 'unknown';
+  try { address = Astro.clientAddress; } catch {}
+  if (form.get('adresse-postale')) {
+    error = 'La demande a été refusée.';
+    Astro.response.status = 400;
+  } else if (!domain) {
+    error = "Ce nom de domaine n'est pas valide. Exemple : mon-association.org";
+    Astro.response.status = 400;
+  } else if (!allowRun(address)) {
+    error = 'Trop de diagnostics depuis votre connexion. Réessayez dans quelques minutes.';
+    Astro.response.status = 429;
+  } else {
+    report = await runDiagnostic(domain);
+    input = domain;
+  }
+}
+
+const all: Check[] = report ? [...report.email, ...report.web] : [];
+const bad = all.filter((c) => c.status === 'bad').length;
+const warn = all.filter((c) => c.status === 'warn').length;
+const plural = (n: number, one: string, many: string) => `${n} ${n > 1 ? many : one}`;
+const summary = bad + warn === 0
+  ? 'Les bases sont en place.'
+  : [bad && plural(bad, 'point à corriger', 'points à corriger'), warn && plural(warn, 'point à améliorer', 'points à améliorer')].filter(Boolean).join(', ') + '.';
+const groups = report ? [{ title: 'E-mails', checks: report.email }, { title: 'Site web', checks: report.web }] : [];
+
+const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const check = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2l2.2 2.2 4.8-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+---
+<Base
+  title={report ? `Diagnostic flash · ${report.domain}` : 'Diagnostic flash gratuit · Xavier Roussel'}
+  description="Vérifiez en quelques secondes la sécurité des e-mails et du site de votre association : SPF, DMARC, HTTPS, réglages du navigateur. Gratuit, sans inscription."
+  noindex={Astro.request.method === 'POST'}
+>
+  <section class="intro pad" aria-labelledby="de-title">
+    <h1 id="de-title">Diagnostic flash</h1>
+    <p class="lead intro__p"><strong>Vérifiez en quelques secondes les bases de vos e-mails et de votre site.</strong> Gratuit, sans inscription, résultat immédiat.</p>
+  </section>
+
+  <div class="stage band">
+    <form class="panel form de-form" method="POST" action="/diagnostic-flash/" data-busy>
+      <p class="visually-hidden"><label>Ne pas remplir <input name="adresse-postale" tabindex="-1" autocomplete="off" /></label></p>
+      <div class="field">
+        <label for="d-domaine">Nom de domaine de votre association</label>
+        <div class="de-form__row">
+          <input id="d-domaine" name="domaine" value={input} placeholder="mon-association.org" required maxlength="300"
+            autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="url"
+            aria-describedby={error ? 'd-erreur d-note' : 'd-note'} aria-invalid={error ? 'true' : undefined} />
+          <button class="btn" type="submit" data-busy-label="Analyse en cours…">Lancez le diagnostic <Fragment set:html={arrow} /></button>
+        </div>
+      </div>
+      {error && <p id="d-erreur" class="de-error" role="alert">{error}</p>}
+      <p id="d-note" class="form__legal">Informations publiques uniquement : les enregistrements DNS et une visite de la page d'accueil, comme n'importe quel visiteur. Le domaine n'est pas enregistré.</p>
+    </form>
+
+    {report && (
+      <div class="panel de-report" id="resultat">
+        <div class="win">
+          <span class="win__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <h2 class="mono win__title">diagnostic · {report.domain}</h2>
+          <span class="badge badge--idle win__tag">Informations publiques uniquement</span>
+        </div>
+        {report.notFound ? (
+          <p class="de-summary"><strong>Ce domaine semble ne pas exister.</strong> Vérifiez l'orthographe, sans « www » ni « https ».</p>
+        ) : (
+          <>
+            <p class="de-summary" role="status"><strong>{summary}</strong> {bad + warn > 0 ? 'Chaque point est expliqué ci-dessous, avec ce qu\'il faut faire.' : 'Le diagnostic complet va plus loin, voir ci-dessous.'}</p>
+            {groups.map((g) => (
+              <section class="de-group" aria-label={g.title}>
+                <h3 class="mono de-group__title">{g.title}</h3>
+                <ul class="de-rows">
+                  {g.checks.map((c) => (
+                    <li class="de-row">
+                      <span class="de-row__k">{c.label}</span>
+                      <span class="de-row__v">{c.value}</span>
+                      <span class={`badge badge--${c.status === 'info' ? 'idle' : c.status} de-row__s`}>
+                        {c.status === 'ok' ? <Fragment set:html={check} /> : c.status !== 'info' && <span class="dot" />}{statusLabel[c.status]}
+                      </span>
+                      {(c.meaning || c.action) && (
+                        <p class="de-row__x">
+                          {c.meaning}
+                          {c.action && c.status !== 'ok' && <> <strong>À faire :</strong> {c.action}</>}
+                        </p>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </>
+        )}
+      </div>
+    )}
+  </div>
+
+  {!report && (
+    <section class="sec band cells" aria-label="Ce qui est vérifié">
+      <div class="cell">
+        <h2 class="cell__h">Ce qui est vérifié</h2>
+        <ul class="list">
+          <li><strong>SPF et DMARC</strong> : peut-on envoyer un faux e-mail avec votre adresse&nbsp;?</li>
+          <li><strong>Messagerie</strong> : quel service reçoit vos e-mails.</li>
+          <li><strong>HTTPS</strong> : certificat valide, redirection depuis http://.</li>
+          <li><strong>Protections du navigateur</strong> : HSTS et quatre réglages de sécurité.</li>
+          <li><strong>Logiciels visibles</strong> : versions affichées, PHP sans mises à jour.</li>
+        </ul>
+      </div>
+      <div class="cell">
+        <h2 class="cell__h">Ce qui ne l'est pas</h2>
+        <p class="lead">Rien de plus que ce qu'un visiteur voit. Pas de test d'intrusion, pas de recherche de fichiers, pas de mot de passe essayé. Les extensions, la signature DKIM, les comptes et les sauvegardes font partie du <a href="/#demarche">diagnostic complet</a>.</p>
+      </div>
+    </section>
+  )}
+
+  {report && !report.notFound && (
+    <section id="contact" class="sec band" aria-labelledby="next-title">
+      <div class="contact pad">
+        <div>
+          <h2 id="next-title">Aller plus loin</h2>
+          <p class="lead contact__p"><strong>Ce diagnostic flash ne voit que la surface.</strong> Le diagnostic complet vérifie aussi la signature DKIM, les extensions et thèmes du site, les dossiers exposés, les comptes et les sauvegardes. Un rapport d'une page, trois priorités, puis je corrige avec vous ou votre prestataire.</p>
+          <p class="contact__price">À partir de <span class="num">300&nbsp;€</span>. Premier échange de trente minutes gratuit.</p>
+        </div>
+        <form class="panel form" name="contact" method="POST" action="/merci/" data-netlify="true" netlify-honeypot="adresse-postale">
+          <input type="hidden" name="form-name" value="contact" />
+          <input type="hidden" name="sujet" value="Sécurité" />
+          <p class="visually-hidden"><label>Ne pas remplir <input name="adresse-postale" tabindex="-1" autocomplete="off" /></label></p>
+          <div class="form__two">
+            <div class="field"><label for="f-nom">Nom</label><input id="f-nom" name="nom" autocomplete="name" required /></div>
+            <div class="field"><label for="f-asso">Association ou fondation</label><input id="f-asso" name="association" autocomplete="organization" required /></div>
+          </div>
+          <div class="field"><label for="f-mail">E-mail</label><input id="f-mail" name="email" type="email" autocomplete="email" required /></div>
+          <div class="field"><label for="f-msg">Message</label><textarea id="f-msg" name="message" rows="3" required>{`Je souhaite un diagnostic complet pour ${report.domain}.`}</textarea></div>
+          <div class="form__end">
+            <button class="btn" type="submit">Demander le diagnostic complet <Fragment set:html={arrow} /></button>
+            <p class="form__legal">Vos informations servent uniquement à vous répondre. <a href="/mentions-legales/#donnees">Détails</a></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  )}
+</Base>
+
+<style>
+  .intro { padding-block: clamp(3.5rem, 2.5rem + 5vw, 7rem) clamp(2rem, 1.5rem + 2vw, 3rem); max-width: 48rem; }
+  .intro h1 { font-size: var(--step-4); letter-spacing: -0.04em; line-height: 1.05; }
+  .intro__p { margin-top: 1.25rem; font-size: var(--step-1); }
+
+  .stage { padding: clamp(1rem, 0.5rem + 2vw, 2rem); background: linear-gradient(var(--mint), var(--mint-soft)); display: grid; gap: clamp(1rem, 0.5rem + 2vw, 2rem); }
+  .de-form, .de-report { width: 100%; max-width: 60rem; margin-inline: auto; }
+  .de-form__row { display: flex; gap: 0.75rem; }
+  .de-form__row input { flex: 1; font-size: 1.05rem; height: 2.75rem; }
+  .de-form__row .btn { flex: none; }
+  .btn:disabled { opacity: .7; cursor: progress; }
+  .de-error { color: var(--danger); font-size: var(--step--1); font-weight: 500; }
+
+  .win__title { font-weight: 400; letter-spacing: 0.02em; line-height: 1.6; }
+  .de-summary { padding: 1.25rem 1.25rem 0.25rem; color: var(--ink-2); }
+  .de-summary strong { color: var(--ink); font-weight: 500; font-size: var(--step-1); }
+  .de-group { padding: 0.75rem 0 0.5rem; }
+  .de-group + .de-group { border-top: 1px solid var(--line); }
+  .de-group__title { color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 500; padding: 0.5rem 1.25rem 0.25rem; }
+  .de-rows { list-style: none; margin: 0; padding: 0; }
+  .de-row { display: grid; grid-template-columns: 12rem minmax(0, 1fr) auto; align-items: baseline; gap: 0.3rem 1rem; padding: 0.85rem 1.25rem; }
+  .de-row + .de-row { border-top: 1px solid var(--line); }
+  .de-row__k { font-weight: 500; }
+  .de-row__v { color: var(--ink); overflow-wrap: anywhere; }
+  .de-row__s { justify-self: end; }
+  .de-row__s :global(svg) { width: 11px; height: 11px; }
+  .de-row__x { grid-column: 2 / -1; font-size: var(--step--1); color: var(--ink-2); max-width: 44rem; }
+  .de-row__x strong { color: var(--ink); font-weight: 500; }
+
+  .cells { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cell { min-width: 0; padding: clamp(1.5rem, 1rem + 2vw, 2.5rem) var(--pad); }
+  .cell:first-child { border-right: 1px solid var(--line); }
+  .cell__h { font-size: var(--step-2); letter-spacing: -0.035em; margin-bottom: 1rem; }
+  .list { margin: 0; padding-left: 1.1rem; color: var(--ink-2); display: grid; gap: 0.4rem; }
+  .list strong { color: var(--ink); font-weight: 500; }
+
+  #contact { background: var(--mint-soft); }
+  .contact { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2.5rem clamp(2rem, 6vw, 5rem); padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem); }
+  .contact h2 { font-size: var(--step-3); letter-spacing: -0.035em; }
+  .contact__p { margin-top: 0.9rem; font-size: var(--step-1); max-width: 30rem; }
+  .contact__price { margin-top: 1.25rem; color: var(--ink-2); }
+  .contact__price .num { color: var(--ink); font-weight: 500; }
+  .field textarea { min-height: 5rem; }
+
+  @media (max-width: 860px) {
+    .cells, .contact { grid-template-columns: minmax(0, 1fr); }
+    .cell:first-child { border-right: 0; border-bottom: 1px solid var(--line); }
+  }
+  @media (max-width: 640px) {
+    .de-form__row { flex-direction: column; }
+    .de-form__row .btn { justify-content: center; }
+    .de-row { grid-template-columns: minmax(0, 1fr) auto; }
+    .de-row__v { grid-column: 1 / -1; grid-row: 2; }
+    .de-row__x { grid-column: 1 / -1; }
+  }
+</style>

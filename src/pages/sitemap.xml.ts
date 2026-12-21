@@ -6,6 +6,7 @@ export const GET: APIRoute = async ({ site }) => {
   const posts = await getPosts();
   const entries = [
     { path: '/' },
+    { path: '/diagnostic-flash/' },
     { path: '/blog/' },
     ...posts.map((p) => ({ path: `/blog/${p.id}/`, lastmod: p.data.date.toISOString().slice(0, 10) })),
     { path: '/mentions-legales/' },
